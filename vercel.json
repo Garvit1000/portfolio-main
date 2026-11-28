@@ -1,5 +1,25 @@
 {
+    "redirects": [
+        {
+            "source": "/lab",
+            "destination": "/archive/lab",
+            "permanent": false
+        },
+        {
+            "source": "/lab/:path*",
+            "destination": "/archive/lab/:path*",
+            "permanent": false
+        }
+    ],
     "rewrites": [
+        {
+            "source": "/archive/(.*)",
+            "destination": "/archive/index.html"
+        },
+        {
+            "source": "/archive",
+            "destination": "/archive/index.html"
+        },
         {
             "source": "/(.*)",
             "destination": "/index.html"

@@ -1,0 +1,20 @@
+product: Personal portfolio of a full stack developer, read by recruiters and other developers
+personality: [friendly, calm, precise]
+sizes: [14, 16, 18, 20]       # every size the site shows icons at (btn-icon is 1.1em of 17–18px text)
+dir: src/assets/icons
+avoid: [letters or numbers inside icons, brand logos (GitHub, LinkedIn and X keep their official marks)]
+
+dna:
+  style: duotone
+  stroke: 1.5                  # matches Hugeicons' stroke-rounded weight beside 15–17px Allo text
+  grid: 24
+  padding: 1
+  keylines: { circle: 20, square: 18, portrait: [16, 20], landscape: [20, 16] }
+  corners: { family: squircle, radius: { large: 4, small: 2 }, largeThreshold: 8 }   # echoes the site's 14–22px card radii
+  caps: round
+  joins: round
+  angles: [0, 45, 90]
+  detail: low
+  minGap: 2
+  badge: { position: bottom-right, size: 8, gap: 2 }
+  duotoneOpacity: 0.16         # a whisper of tint; the site re-colours it pastel through --icon-tint

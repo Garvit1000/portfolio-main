@@ -1,0 +1,284 @@
+/* Footer: ruled sitemap, archive stamp, and the fitted wordmark. */
+.ft {
+  background: var(--color-bg);
+  padding-top: var(--section-tight);
+  overflow: hidden; /* the wordmark can never push the page sideways */
+}
+
+.ft-rule { border-top: 1px solid var(--hairline); }
+
+.ft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s-5);
+  row-gap: var(--s-7);
+  padding-top: var(--s-6);
+  padding-bottom: var(--s-7);
+}
+.ft-signoff { grid-column: 1 / -1; }
+
+@media (min-width: 900px) {
+  .ft-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-bottom: var(--s-8);
+  }
+  .ft-signoff { grid-column: span 5; padding-right: var(--s-6); }
+  .ft-group { grid-column: span 2; }
+  .ft-archive { grid-column: 10 / span 3; }
+}
+
+.ft-label {
+  display: block;
+  margin-bottom: var(--s-3);
+  font-size: var(--t-caption);
+  font-weight: 600;
+  color: var(--color-muted);
+  letter-spacing: 0;
+}
+
+.ft-list { list-style: none; margin: 0; padding: 0; }
+.ft-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-ink);
+  font-size: var(--t-small);
+  line-height: 1.9;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 160ms ease;
+}
+.ft-list a:hover { text-decoration-color: currentColor; }
+.ft-list a .ft-ext {
+  width: 14px; height: 14px;
+  color: var(--color-muted);
+  transition: transform 160ms var(--ease-out-strong);
+}
+.ft-list a:hover .ft-ext { transform: translate(1px, -1px); }
+.ft-note { display: block; font-size: var(--t-caption); color: var(--color-muted); line-height: 1.4; margin-top: -2px; }
+
+/* The sign-off: a thank-you, the signature, and what's true right now */
+.ft-thanks {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.ft-sign {
+  margin-top: var(--s-4);
+  margin-left: -4px;
+  height: 64px;
+  color: var(--color-ink);
+  overflow: visible;
+}
+.ft-sign svg { height: 100%; width: auto; overflow: visible; }
+
+.ft-now {
+  list-style: none;
+  margin: var(--s-4) 0 0;
+  padding: 6px;
+  border-radius: 18px; /* 12 inner + 6 padding */
+  background: var(--color-surface);
+  display: grid;
+  gap: 2px;
+}
+.ft-now li {
+  display: grid;
+  grid-template-columns: 28px 76px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  box-shadow: 0 0 0 1px rgb(17 17 17 / 0.04), 0 1px 2px rgb(17 17 17 / 0.04);
+  font-size: var(--t-small);
+  line-height: 1.35;
+}
+.ft-now-ico {
+  display: grid; place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.ft-now-ico img { width: 16px; height: 16px; }
+.ft-now-ico svg { width: 16px; height: 16px; }
+.ft-now-grad { background: #efe9fd; color: #5a3db0; }
+.ft-now-live { background: #e5f4e3; }
+.ft-now-live span {
+  position: relative;
+  width: 8px; height: 8px; border-radius: 999px;
+  background: #2f9e44;
+}
+.ft-now-live span::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: inherit;
+  animation: ft-ping 2.4s var(--ease-out-strong) infinite;
+}
+@keyframes ft-ping { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+.ft-now-k { font-size: var(--t-caption); font-weight: 600; color: var(--color-muted); }
+.ft-now-v { color: var(--color-ink); min-width: 0; }
+.ft-now-v b { font-weight: 600; }
+.ft-now-muted { color: var(--color-muted); }
+.ft-nowrap { white-space: nowrap; }
+.ft-now-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms ease;
+}
+.ft-now-link:hover { text-decoration-color: currentColor; }
+.ft-now-link svg { display: inline-block; vertical-align: -2px; width: 14px; height: 14px; color: var(--color-muted); }
+@media (max-width: 420px) {
+  .ft-now li { grid-template-columns: 28px minmax(0, 1fr); row-gap: 0; }
+  .ft-now-k { grid-column: 2; }
+  .ft-now-v { grid-column: 2; }
+  .ft-now-ico { grid-row: span 2; }
+}
+
+/* The archive: a small perforated stamp from the 2025 site */
+.ft-stamp-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r-sm);
+}
+.ft-stamp-shadow {
+  display: inline-block;
+  filter: drop-shadow(0 1px 1px rgb(17 17 17 / 0.10)) drop-shadow(0 6px 10px rgb(17 17 17 / 0.10));
+  transform: rotate(-4deg);
+  transition: transform 240ms var(--ease-out-strong);
+}
+.ft-stamp-link:hover .ft-stamp-shadow { transform: rotate(-1deg) translateY(-2px); }
+.ft-stamp-link:active .ft-stamp-shadow { transform: rotate(-1deg) translateY(0); }
+.ft-stamp {
+  display: block;
+  box-sizing: border-box;
+  position: relative;
+  width: 108px;   /* multiples of the 12px perforation pitch */
+  height: 132px;
+  padding: 7px;
+  background: #ffffff;
+  -webkit-mask:
+    radial-gradient(circle 3.6px at 6px 6px, #0000 96%, #000) -6px -6px / 12px 12px,
+    linear-gradient(#000 0 0) content-box;
+  mask:
+    radial-gradient(circle 3.6px at 6px 6px, #0000 96%, #000) -6px -6px / 12px 12px,
+    linear-gradient(#000 0 0) content-box;
+}
+.ft-stamp-face {
+  box-sizing: border-box;
+  position: relative;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--color-material);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 18%, transparent);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 8px 9px;
+  overflow: hidden;
+  color: var(--color-accent-ring);
+}
+.ft-stamp-top { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.ft-stamp-year {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 34px; font-weight: 600; letter-spacing: -0.04em; line-height: 0.9;
+}
+.ft-stamp-sub { display: block; margin-top: 4px; font-size: 10px; font-weight: 500; line-height: 1.25; }
+/* a postmark ring, slightly off the stamp's corner */
+.ft-stamp-mark {
+  position: absolute; right: -18px; top: -16px;
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, var(--color-accent-ring) 45%, transparent);
+  box-shadow: inset 0 0 0 4px var(--color-material), inset 0 0 0 5.5px color-mix(in oklab, var(--color-accent-ring) 30%, transparent);
+  pointer-events: none;
+}
+.ft-stamp-cap {
+  display: block; max-width: 22ch;
+  margin-top: var(--s-4);
+  font-size: var(--t-small);
+  line-height: 1.4;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms ease;
+}
+.ft-stamp-link:hover .ft-stamp-cap { text-decoration-color: currentColor; }
+.ft-stamp-cap svg { display: inline-block; vertical-align: -2px; width: 14px; height: 14px; color: var(--color-muted); }
+
+/* Meta row: quieter than the sitemap */
+.ft-meta {
+  display: flex; flex-direction: column; gap: var(--s-2);
+  padding-block: var(--s-5);
+  font-size: var(--t-caption);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+@media (min-width: 900px) {
+  .ft-meta { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--s-6); }
+}
+.ft-meta a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 160ms ease, color 160ms ease; }
+.ft-meta a:hover { color: var(--color-ink); text-decoration-color: currentColor; }
+.ft-top {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: none; border: 0; padding: 4px 0; cursor: pointer;
+  font: inherit; color: inherit;
+  transition: color 160ms ease;
+}
+.ft-top:hover { color: var(--color-ink); }
+.ft-top svg { width: 14px; height: 14px; transition: transform 160ms var(--ease-out-strong); }
+.ft-top:hover svg { transform: translateY(-2px); }
+
+/* The two archive stamps, fanned: the Lab behind, the portfolio in front */
+.ft-stamps { position: relative; display: inline-block; padding: 6px 40px 0 6px; }
+.ft-stamp-shadow--back {
+  position: absolute; left: 40px; top: 2px;
+  transform: rotate(9deg);
+}
+.ft-stamp--back .ft-stamp-face { background: #fde9dc; color: #a24a17; box-shadow: inset 0 0 0 1px rgb(162 74 23 / 0.18); }
+.ft-stamp-link:hover .ft-stamp-shadow--back { transform: rotate(11deg) translate(6px, -2px); }
+.ft-stamp-link:active .ft-stamp-shadow--back { transform: rotate(9deg) translate(4px, 0); }
+
+/* The wordmark: an SVG at the container's width, so it can never overflow.
+   Its letters are cut out of the hero's sky photo. */
+.ft-word {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--s-6);
+  user-select: none;
+}
+.ft-word text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 212px;
+}
+.ft-word-edge {
+  fill: rgb(17 17 17 / 0.035);
+  stroke: rgb(17 17 17 / 0.08);
+  stroke-width: 1;
+  paint-order: stroke;
+}
+.ft-word-sky {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 1600ms var(--ease-out-strong);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ft-word:hover .ft-word-sky { transform: translate(-24px, 10px) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-word-sky, .ft-stamp-shadow { transition: none; }
+  .ft-now-live span::after { animation: none; }
+  .ft-stamp-link:hover .ft-stamp-shadow { transform: rotate(-4deg); }
+  .ft-stamp-link:hover .ft-stamp-shadow--back { transform: rotate(7deg); }
+}
+

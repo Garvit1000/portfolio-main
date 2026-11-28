@@ -1,0 +1,114 @@
+/* palate blueprint tokens: generated from blueprint.json; edit the blueprint, not this file. */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f4f4f3;
+  --color-surface-2: #ebebe9;
+  --color-ink: #111111;
+  --color-muted: #5f5f5c;
+  --color-line: #e4e4e1;
+  --color-accent: #0a66e8;
+  --color-on-accent: #ffffff;
+  --color-material: #cfeafb;
+  --color-dark: #0d0e10;
+  --font-display: "Allo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Allo", ui-sans-serif, system-ui, sans-serif;
+  --text-step-1: 13px;
+  --text-step-2: 15px;
+  --text-step-3: 17px;
+  --text-step-4: 20px;
+  --text-step-5: 28px;
+  --text-step-6: 44px;
+  --text-step-7: 64px;
+  --text-step-8: 84px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --spacing-unit: 4px;
+  --shadow-raised: 0 1px 1px rgb(17 17 17 / 0.04), 0 2px 4px -1px rgb(17 17 17 / 0.06), 0 12px 24px -8px rgb(17 17 17 / 0.12);
+  --shadow-float: 0 1px 2px rgb(17 17 17 / 0.05), 0 8px 16px -4px rgb(17 17 17 / 0.08), 0 32px 64px -16px rgb(17 17 17 / 0.18);
+  --color-accent-hi: #2778eb;
+  --color-accent-lo: #0854be;
+  --color-accent-ring: #07459e;
+  --color-hairline: rgb(17 17 17 / 0.10);
+}
+
+/* The names kb/sections/_finish.md and the section archetypes use. */
+:root {
+  --ink: var(--color-ink);
+  --ink-2: var(--color-muted);
+  --ink-3: var(--color-muted);
+  --paper: var(--color-bg);
+  --paper-2: var(--color-surface-2);
+  --surface: var(--color-surface);
+  --material: var(--color-material);
+  --brand: var(--color-accent);
+  --on-brand: var(--color-on-accent);
+  --focus: var(--color-accent);
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --t-caption: 13px;
+  --t-small: 15px;
+  --t-body: 17px;
+  --t-lead: 20px;
+  --t-h3: 28px;
+  --t-h2: 64px;
+  --t-display: 84px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --sh-tint: #111111;
+  --shadow-1: 0 0 0 1px color-mix(in oklab, var(--sh-tint) 7%, transparent), 0 1px 2px color-mix(in oklab, var(--sh-tint) 8%, transparent), 0 2px 6px -2px color-mix(in oklab, var(--sh-tint) 8%, transparent);
+  --shadow-2: 0 0 0 1px color-mix(in oklab, var(--sh-tint) 7%, transparent), 0 2px 4px -2px color-mix(in oklab, var(--sh-tint) 12%, transparent), 0 16px 32px -12px color-mix(in oklab, var(--sh-tint) 18%, transparent);
+  --shadow-3: 0 0 0 1px color-mix(in oklab, var(--sh-tint) 8%, transparent), 0 4px 8px -4px color-mix(in oklab, var(--sh-tint) 14%, transparent), 0 32px 64px -16px color-mix(in oklab, var(--sh-tint) 26%, transparent);
+  --hairline: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  --hairline-strong: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  --section: clamp(72px, 7vw + 24px, 128px);
+  --section-tight: clamp(48px, 4vw + 16px, 80px);
+  --container: 1240px;
+  --gutter: 24px;
+  --page-x: clamp(16px, 4vw, 48px);
+}
+
+/* The page's button language: pill solid, large, in the display face, leading icon, with a ghost button.
+   Label #ffffff on #0a66e8: 5.15:1. Generated from blueprint.json's look.buttons; change the plan, not this block. */
+:root {
+  --btn-h: 56px;
+  --btn-pad: 28px;
+  --btn-radius: 999px;
+  --btn-font: 500 19px/1.1 var(--font-display);
+  --btn-tracking: -0.01em;
+  --btn-label: #ffffff;
+}
+:is(.btn, .btn-primary, .btn-secondary) {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: var(--btn-h); padding-inline: var(--btn-pad); border: 0; border-radius: var(--btn-radius);
+  font: var(--btn-font); letter-spacing: var(--btn-tracking);
+  text-decoration: none; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms cubic-bezier(.23,1,.32,1), background-color 160ms ease, box-shadow 160ms ease, color 160ms ease, text-decoration-color 160ms ease;
+}
+.btn-primary { background: var(--color-accent, #0a66e8); color: var(--color-on-accent, #ffffff); }
+.btn-primary:hover { background: #095ed5; }
+.btn-primary:active { transform: scale(0.97); background: #0958c8; }
+.btn-secondary { background: transparent; color: #111111; box-shadow: inset 0 0 0 1px #c4c4c4; }
+.btn-secondary:hover { background: #f1f1f1; }
+.btn-secondary:active { transform: scale(0.97); }
+.btn-arrow { display: inline-block; transition: transform 160ms cubic-bezier(.23,1,.32,1); }
+:is(.btn, .btn-primary, .btn-secondary):hover .btn-arrow { transform: translateX(3px); }
+.btn-icon { width: 1.1em; height: 1.1em; flex: none; }
+.btn-detail { font-variant-numeric: tabular-nums; padding-left: 0.75em; margin-left: 0.25em; border-left: 1px solid color-mix(in oklab, currentColor 35%, transparent); }
+.btn-key, :is(.btn, .btn-primary) kbd { font: 500 0.8em/1 var(--font-mono, ui-monospace, monospace); padding: 0.25em 0.45em; border-radius: 4px; background: color-mix(in oklab, currentColor 14%, transparent); }
+:is(.btn, .btn-primary, .btn-secondary):focus-visible { outline: 2px solid #0a66e8; outline-offset: 2px; }
+:is(.btn, .btn-primary, .btn-secondary):is([disabled], [aria-disabled="true"]) { opacity: 0.5; cursor: not-allowed; transform: none; }
+@media (prefers-reduced-motion: reduce) { :is(.btn, .btn-primary, .btn-secondary, .btn-arrow) { transition: none; } :is(.btn, .btn-primary, .btn-secondary):active, :is(.btn, .btn-primary, .btn-secondary):hover .btn-arrow { transform: none; } }
+/* Numbers, times and prices: the body face with tabular figures, never monospace. */
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }

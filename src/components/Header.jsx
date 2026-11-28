@@ -1,126 +1,107 @@
-import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { Menu01Icon, Cancel01Icon, VolumeHighIcon, VolumeMute02Icon, VrGlassesIcon } from '@hugeicons/core-free-icons';
-import { useUiSounds } from './SoundProvider';
-import { useWorld } from './WorldProvider';
+import { useEffect, useState } from 'react';
+import { MenuIcon, CloseIcon, FileIcon } from './icons';
+import { personalInfo } from '../data/mock';
 
-const sections = [
-  { id: 'projects', label: 'Projects' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+const RESUME_URL = 'https://drive.google.com/file/d/1OYbuD4SnNmj66oBbIUDphRdyuQofLS5t/view?usp=sharing';
+
+const links = [
+  { href: '#experience', label: 'Experience' },
+  { href: '#work', label: 'Work' },
+  { href: '#about', label: 'About' },
 ];
 
-const Header = () => {
-  const { enabled: soundEnabled, toggleEnabled: toggleSound } = useUiSounds();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { world, vr, toggleVr } = useWorld();
+/* Split header: section links on the left, the GJ mark centred, résumé on the
+   right. It gains a hairline and a frosted ground once the page scrolls. */
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  // On the homepage, scroll; elsewhere (e.g. the Lab), go home to that section
-  const scrollToSection = (sectionId) => {
-    setIsMenuOpen(false);
-    if (pathname !== '/') {
-      navigate(`/#${sectionId}`);
-      return;
-    }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
-  const labLink = (extra = '') => (
-    <Link
-      to="/lab"
-      onClick={() => setIsMenuOpen(false)}
-      className={`${linkClass} ${extra} inline-flex items-center gap-1.5 ${pathname.startsWith('/lab') ? 'text-foreground bg-white/70' : ''}`}
-    >
-      Lab
-      <span className="rounded-full bg-[hsl(var(--orange))] px-1.5 py-[1px] text-[10px] font-bold leading-4 text-white">new</span>
-    </Link>
-  );
-
-  const linkClass = 'nav-link px-3 py-2 rounded-[10px] text-[15px] font-semibold text-foreground/80 hover:text-foreground hover:bg-white/70 transition-colors';
+  const navLink =
+    'inline-flex items-center h-9 px-3.5 rounded-full text-[15px] font-medium text-muted transition-colors duration-150 hover:text-ink hover:bg-surface';
 
   return (
-    <header className="site-header sticky top-3 z-50 px-4 pt-3">
-      <div className="nav-shell mx-auto max-w-[720px] px-2 py-2">
-        <div className="flex items-center justify-between gap-2">
-          <Link to="/" className="flex items-center gap-2.5 pl-1.5 pr-2 py-1" onClick={() => setIsMenuOpen(false)}>
-            <img src="/favicon.ico" alt="" className="brand-mark" width="32" height="32" />
-            <span className="brand-name font-display font-bold text-lg tracking-[-0.02em]">Garvit Joshi</span>
-          </Link>
+    <header
+      className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-200 ${
+        scrolled || open ? 'bg-white/85 backdrop-blur-md shadow-[0_1px_0_var(--hairline)]' : 'bg-transparent'
+      }`}
+    >
+      <div className="container-page grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <nav aria-label="Sections" className="hidden md:flex items-center gap-1">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className={navLink}>{l.label}</a>
+          ))}
+        </nav>
+        <button
+          type="button"
+          className="md:hidden justify-self-start grid h-10 w-10 place-items-center rounded-full bg-surface text-ink transition-colors hover:bg-surface-2"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+        </button>
 
-          <nav className="hidden md:flex items-center gap-1">
-            {sections.map((s) => (
-              <button key={s.id} onClick={() => scrollToSection(s.id)} className={linkClass}>
-                {s.label}
-              </button>
-            ))}
-            {labLink()}
-          </nav>
+        <a
+          href="#hero"
+          className="group flex items-center gap-2.5 rounded-full"
+          aria-label="Garvit Joshi, back to top"
+          onClick={() => setOpen(false)}
+        >
+          <img
+            src={personalInfo.avatar}
+            alt=""
+            width="36"
+            height="36"
+            className="h-9 w-9 rounded-full bg-surface-2 object-cover shadow-[0_0_0_1px_var(--hairline)] transition-transform duration-200 ease-out-strong group-hover:-rotate-6"
+          />
+          <span className="hidden sm:inline font-display text-[16px] font-semibold tracking-[-0.02em]">Garvit Joshi</span>
+        </a>
 
-          <div className="flex items-center gap-2">
-            {world === 'space' && (
-              <button
-                onClick={toggleVr}
-                className={`vr-toggle hidden md:grid place-items-center h-10 w-10 rounded-[10px] transition-colors ${vr ? 'text-foreground bg-white/10' : 'text-foreground/70 hover:text-foreground hover:bg-white/70'}`}
-                aria-label={vr ? 'Take off the VR headset' : 'Look through a VR headset'}
-                aria-pressed={vr}
-                title={vr ? 'VR view on' : 'VR view'}
-              >
-                <HugeiconsIcon icon={VrGlassesIcon} className="h-[19px] w-[19px]" />
-              </button>
-            )}
-            <button
-              onClick={toggleSound}
-              className="grid place-items-center h-10 w-10 rounded-[10px] text-foreground/70 hover:text-foreground hover:bg-white/70 transition-colors"
-              aria-label={soundEnabled ? 'Mute interface sounds' : 'Enable interface sounds'}
-              aria-pressed={soundEnabled}
-              title={soundEnabled ? 'Sounds on' : 'Sounds off'}
-            >
-              <HugeiconsIcon icon={soundEnabled ? VolumeHighIcon : VolumeMute02Icon} className="h-[18px] w-[18px]" />
-            </button>
-            <a
-              href="https://drive.google.com/file/d/1OYbuD4SnNmj66oBbIUDphRdyuQofLS5t/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-resume btn-ink hidden sm:inline-flex px-4"
-            >
-              Résumé
-            </a>
-            <button
-              className="md:hidden grid place-items-center h-10 w-10 rounded-[10px] hover:bg-white/70 transition-colors"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
-              aria-expanded={isMenuOpen}
-            >
-              <HugeiconsIcon icon={isMenuOpen ? Cancel01Icon : Menu01Icon} className="h-5 w-5" />
-            </button>
-          </div>
+        <div className="justify-self-end">
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-[15px] font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-[#2a2a2a] active:scale-[0.97]"
+          >
+            <FileIcon className="h-4 w-4" />
+            Résumé
+          </a>
         </div>
-
-        {isMenuOpen && (
-          <div className="md:hidden flex flex-col gap-1 pt-2 mt-2 border-t border-foreground/[0.06]">
-            {sections.map((s) => (
-              <button key={s.id} onClick={() => scrollToSection(s.id)} className={`${linkClass} text-left`}>
-                {s.label}
-              </button>
-            ))}
-            {labLink('text-left')}
-            <a
-              href="https://drive.google.com/file/d/1OYbuD4SnNmj66oBbIUDphRdyuQofLS5t/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ink sm:hidden mt-1"
-            >
-              Résumé
-            </a>
-          </div>
-        )}
       </div>
+
+      {open && (
+        <nav id="mobile-nav" aria-label="Sections" className="md:hidden container-page pb-4">
+          <ul className="grid gap-1 border-t border-[var(--hairline)] pt-3">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="flex h-12 items-center rounded-md px-3 text-[17px] font-medium text-ink hover:bg-surface"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
-};
-
-export default Header;
+}

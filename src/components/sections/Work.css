@@ -1,0 +1,130 @@
+/* Work bento: layout and the few things Tailwind can't say cleanly. */
+
+.work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+@media (min-width: 640px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+  .work-tile--lead { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .work-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .work-tile--lead { grid-column: 1 / span 8; grid-row: 1 / span 2; }
+  .work-tile--b { grid-column: 9 / span 4; grid-row: 1; }
+  .work-tile--c { grid-column: 9 / span 4; grid-row: 2; }
+  .work-tile--d { grid-column: 1 / span 5; }
+  .work-tile--e { grid-column: 6 / span 7; }
+  .work-tile.work-tile--e { flex-direction: row; }
+}
+
+/* The raised tile: one radius, one way of lifting (shadow only) */
+.work-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-bg);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  overflow: clip;
+  isolation: isolate;
+}
+.work-tile--lead { box-shadow: var(--shadow-2); }
+.work-tile--tint { background: color-mix(in oklab, var(--color-accent) 4%, var(--color-bg)); }
+.work-tile--dark { background: var(--color-dark); color: #fff; }
+
+.work-pad { padding: var(--s-5) var(--s-5) var(--s-4); position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--s-4); }
+@media (max-width: 639px) { .work-pad { padding: 20px 20px var(--s-4); } }
+
+/* Caption: name in ink, tagline in grey, figure top-right */
+.work-cap { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s-2) var(--s-4); }
+.work-cap > .min-w-0 { flex: 1 1 8.5rem; }
+.work-name--nowrap { white-space: nowrap; }
+.work-name {
+  font-family: var(--font-display); font-size: var(--t-body); font-weight: 600;
+  line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance;
+}
+.work-name--lead { font-size: clamp(28px, 3vw, var(--t-h3)); line-height: 1.05; letter-spacing: -0.03em; }
+.work-tagline { margin-top: 2px; font-size: var(--t-small); line-height: 1.4; color: var(--color-muted); text-wrap: pretty; }
+.work-tagline.is-dark { color: rgb(255 255 255 / 0.66); }
+.work-tagline--lead { margin-top: 6px; font-size: var(--t-body); }
+
+.work-desc { max-width: 56ch; font-size: var(--t-small); line-height: 1.5; color: var(--color-ink); text-wrap: pretty; }
+.work-desc--small { color: var(--color-muted); max-width: 36ch; }
+
+.work-stat { display: flex; flex-direction: column; align-items: flex-end; text-align: right; flex: none; max-width: 15ch; }
+.work-stat-value { font-family: var(--font-body); font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: var(--color-ink); }
+.work-stat-label { margin-top: 4px; font-size: var(--t-caption); line-height: 1.25; color: var(--color-muted); }
+.work-stat.is-dark .work-stat-value { color: #fff; }
+.work-stat.is-dark .work-stat-label { color: rgb(255 255 255 / 0.66); }
+
+
+/* Links: small labelled pills */
+.work-links { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.work-link {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px 0 11px;
+  border-radius: 999px; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap;
+  color: var(--color-ink); background: color-mix(in oklab, var(--color-ink) 5%, transparent);
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out-strong);
+}
+.work-link svg { opacity: 0.7; transition: opacity 160ms ease, transform 160ms var(--ease-out-strong); }
+.work-link:hover { background: color-mix(in oklab, var(--color-ink) 10%, transparent); }
+.work-link:hover svg { opacity: 1; }
+.work-link:active { transform: scale(0.97); background: color-mix(in oklab, var(--color-ink) 14%, transparent); }
+.work-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.work-links.is-dark .work-link { color: #fff; background: rgb(255 255 255 / 0.1); }
+.work-links.is-dark .work-link:hover { background: rgb(255 255 255 / 0.18); }
+.work-links.is-dark .work-link:active { background: rgb(255 255 255 / 0.24); }
+.work-links.is-dark .work-link:focus-visible { outline-color: var(--color-material); }
+
+/* A detail crop, shown whole inside its window frame */
+.work-shot { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--color-surface); }
+.work-shot-crop { position: relative; overflow: hidden; width: 100%; flex: none; }
+.work-shot-crop > img { position: absolute; max-width: none; height: auto; user-select: none; }
+.work-shot--frame { border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--hairline), 0 8px 24px -12px rgb(17 17 17 / 0.25); }
+.work-tile--dark .work-shot--frame { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12); }
+
+/* The slot under the caption: the frame fills it, inset on three sides */
+.work-slot { flex: 1 1 auto; display: flex; padding: 0 var(--s-5) var(--s-5); min-height: 0; }
+.work-slot > .work-shot { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 639px) { .work-slot { padding: 0 20px 20px; } }
+
+/* Lead tile: the frame gets a touch more room */
+.work-slot--lead { padding-top: var(--s-2); }
+
+/* CLI: the command bar sits on the dark ground */
+.work-cmd-wrap { max-width: 420px; }
+.work-cmd {
+  display: flex; align-items: center; gap: var(--s-2); height: 44px; padding: 0 6px 0 14px;
+  border-radius: 12px; font-size: 14px; color: #fff;
+  background: rgb(255 255 255 / 0.07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.work-cmd code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+.work-cmd-prompt { color: var(--color-material); }
+.work-cmd-copy {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; cursor: pointer; opacity: 0.75;
+  transition: background-color 160ms ease, opacity 160ms ease, transform 160ms var(--ease-out-strong);
+}
+.work-cmd-copy:hover { opacity: 1; background: rgb(255 255 255 / 0.12); }
+.work-cmd-copy:active { transform: scale(0.92); }
+.work-cmd-copy:focus-visible { outline: 2px solid var(--color-material); outline-offset: 1px; }
+
+/* AnimBits: words left, the detail right (a wide tile, laid out sideways at desktop) */
+@media (min-width: 1024px) {
+  .work-pad--side { flex: 0 0 46%; padding-bottom: var(--s-5); padding-right: var(--s-3); }
+  .work-slot--side { padding: var(--s-5) var(--s-5) var(--s-5) 0; }
+}
+
+/* Hover micro-change: the screenshot slides up a touch (the tile itself stays put) */
+.work-lift { transition: transform 220ms var(--ease-out-strong); }
+.work-tile--hover:hover .work-lift,
+.work-tile--hover:focus-within .work-lift { transform: translateY(-4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .work-lift, .work-link, .work-link svg, .work-cmd-copy { transition: none; }
+  .work-tile--hover:hover .work-lift, .work-tile--hover:focus-within .work-lift { transform: none; }
+  .work-link:active, .work-cmd-copy:active { transform: none; }
+}
