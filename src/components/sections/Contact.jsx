@@ -173,8 +173,8 @@ export default function Contact() {
       <div className="contact__inner container-page">
         <div className="contact__copy">
           <div className="contact__plane" aria-hidden="true">
-            <svg className="contact__trail" viewBox="0 0 220 90" fill="none">
-              <path d="M4 82 C 46 80, 70 40, 108 52 S 150 86, 176 46" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 9" />
+            <svg className="contact__trail" viewBox="0 0 220 90" fill="none" overflow="visible">
+              <path d="M4 50 C 44 26, 84 62, 124 54 C 162 46, 184 100, 212 84" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 9" />
             </svg>
             <PaperPlane size={64} rotate={-14} />
           </div>

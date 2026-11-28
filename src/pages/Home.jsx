@@ -6,9 +6,11 @@ import About from '../components/sections/About';
 import Contact from '../components/sections/Contact';
 import Footer from '../components/sections/Footer';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
+import { useReveal } from '../hooks/useReveal';
 
 export default function Home() {
   useSmoothScroll();
+  useReveal();
   return (
     <div className="min-h-screen bg-bg text-ink">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] chip">Skip to content</a>

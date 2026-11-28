@@ -84,7 +84,7 @@ function AdvranProof() {
         </figcaption>
         <div className="xr-dots" role="img" aria-label="42 of 45 AI-generated calls flagged; 0 of 12 real callers flagged">
           {Array.from({ length: 45 }, (_, i) => (
-            <span key={i} className={i < 42 ? 'is-hit' : 'is-miss'} />
+            <span key={i} className={i < 42 ? 'is-hit' : 'is-miss'} style={{ '--i': i }} />
           ))}
         </div>
         <div className="xr-dots-real" aria-hidden="true">

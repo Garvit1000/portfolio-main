@@ -176,3 +176,59 @@ html.lenis, html.lenis body { height: auto; }
 /* Pastel insides for drawn icons on light controls */
 .btn-secondary { --icon-tint: #d6e7fd; --icon-tint-opacity: 1; }
 #experience .xr-pill { --icon-tint: #fde3d2; --icon-tint-opacity: 1; }
+
+/* ---------- Motion: only where it explains something ---------- */
+
+/* Scroll reveal (hooks/useReveal.js): a short rise, once per element */
+[data-reveal] {
+  transition:
+    opacity 420ms ease var(--rd, 0ms),
+    transform 560ms var(--ease-out-strong) var(--rd, 0ms);
+}
+[data-reveal]:not(.is-in) { opacity: 0; transform: translate3d(0, 16px, 0); }
+
+/* The voice-detection grid fills dot by dot when it is revealed */
+[data-reveal] .xr-dots span {
+  transition: transform 380ms var(--ease-out-strong), opacity 240ms ease;
+  transition-delay: calc(120ms + var(--i, 0) * 9ms);
+}
+[data-reveal]:not(.is-in) .xr-dots span { opacity: 0; transform: scale(0.3); }
+
+/* Hero entrance on load: the headline, then the lead, the buttons and the viewer */
+@keyframes rise-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+.hero-title   { animation: rise-in 520ms var(--ease-out-strong) both; }
+.hero-lead    { animation: rise-in 520ms 70ms var(--ease-out-strong) both; }
+.hero-actions { animation: rise-in 520ms 140ms var(--ease-out-strong) both; }
+.hero-sky .viewer { animation: rise-in 640ms 200ms var(--ease-out-strong) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title, .hero-lead, .hero-actions, .hero-sky .viewer { animation: none; }
+}
+
+/* ---------- Motion: only where it explains something ---------- */
+
+/* Scroll reveal (hooks/useReveal.js): a short rise, once per element */
+[data-reveal] {
+  transition:
+    opacity 420ms ease var(--rd, 0ms),
+    transform 560ms var(--ease-out-strong) var(--rd, 0ms);
+}
+[data-reveal]:not(.is-in) { opacity: 0; transform: translate3d(0, 16px, 0); }
+
+/* The voice-detection grid fills dot by dot when it is revealed */
+[data-reveal] .xr-dots span {
+  transition: transform 380ms var(--ease-out-strong), opacity 240ms ease;
+  transition-delay: calc(120ms + var(--i, 0) * 9ms);
+}
+[data-reveal]:not(.is-in) .xr-dots span { opacity: 0; transform: scale(0.3); }
+
+/* Hero entrance on load: the headline, then the lead, the buttons and the viewer */
+@keyframes rise-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+.hero-title   { animation: rise-in 520ms var(--ease-out-strong) both; }
+.hero-lead    { animation: rise-in 520ms 70ms var(--ease-out-strong) both; }
+.hero-actions { animation: rise-in 520ms 140ms var(--ease-out-strong) both; }
+.hero-sky .viewer { animation: rise-in 640ms 200ms var(--ease-out-strong) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title, .hero-lead, .hero-actions, .hero-sky .viewer { animation: none; }
+}
