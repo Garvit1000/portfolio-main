@@ -372,3 +372,22 @@
 #experience .xr-title { max-width: none; }
 #experience .xp-stage { align-items: start; }
 #experience .xp-card { align-self: start; }
+
+/* The seam into Work: the hero's dither, flipped, so the grey dissolves
+   into the white below. A white wash under the dither melts the edge. */
+#experience { position: relative; }
+#experience .xp-seam {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 120px;
+  /* flipped below, so in these layers "top" is the visual bottom: white there, dither thinning upward */
+  background:
+    url('../../assets/sky/dither-fade.png') 0 0 / 1536px 192px repeat-x,
+    linear-gradient(to bottom, #fff 0, rgb(255 255 255 / 0.6) 35%, transparent 100%);
+  image-rendering: pixelated;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  #experience .xp-seam { height: 80px; background-size: 1024px 128px, auto; }
+}

@@ -112,10 +112,11 @@
 .work-cmd-copy:active { transform: scale(0.92); }
 .work-cmd-copy:focus-visible { outline: 2px solid var(--color-material); outline-offset: 1px; }
 
-/* AnimBits: words left, the detail right (a wide tile, laid out sideways at desktop) */
+/* AnimBits: words left; on the right its preview frame, running off the
+   tile's right and bottom edges (WorkVisuals.css) */
 @media (min-width: 1024px) {
-  .work-pad--side { flex: 0 0 46%; padding-bottom: var(--s-5); padding-right: var(--s-3); }
-  .work-slot--side { padding: var(--s-5) var(--s-5) var(--s-5) 0; }
+  .work-pad--side { flex: 0 0 42%; padding-bottom: var(--s-5); padding-right: var(--s-3); }
+  .work-slot--side { flex: 1 1 auto; padding: var(--s-5) var(--s-5) 0 0; }
 }
 
 /* Hover micro-change: the screenshot slides up a touch (the tile itself stays put) */
@@ -127,4 +128,41 @@
   .work-lift, .work-link, .work-link svg, .work-cmd-copy { transition: none; }
   .work-tile--hover:hover .work-lift, .work-tile--hover:focus-within .work-lift { transform: none; }
   .work-link:active, .work-cmd-copy:active { transform: none; }
+}
+
+/* Stickers: a bolt by palate's "New", and a hand-drawn nudge at the npx command */
+.work-stat-value { position: relative; }
+.work-bolt { position: absolute; right: 100%; top: -11px; margin-right: 0; pointer-events: none; }
+
+.work-cmd-wrap { position: relative; }
+.work-try {
+  position: absolute;
+  right: 4px;
+  bottom: calc(100% - 18px);
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  pointer-events: none;
+}
+.work-try-text {
+  margin-top: 30px;
+  margin-right: -2px;
+  font: 500 14px/1 var(--font-display);
+  letter-spacing: -0.01em;
+  color: #f9df6d;
+  transform: rotate(-5deg);
+}
+
+/* AnimBits: its nine categories, a small ruled index under the description */
+.work-cats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0; padding: 0; list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+.work-cats li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 14px;
+  color: var(--color-ink);
 }

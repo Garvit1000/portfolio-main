@@ -36,66 +36,132 @@
 }
 .about-sticker { position: absolute; pointer-events: none; z-index: 2; }
 
-.about-label {
-  display: flex; align-items: center; gap: var(--s-2);
-  margin: 0 0 var(--s-4);
-  font: 500 var(--t-h3) / 1.1 var(--font-display);
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
-}
-.about-trophy { flex: none; margin-top: -6px; }
-
-/* Facts band */
+/* Facts: three sky scenes with the facts set on them in frosted glass,
+   and a two-tone caption below: the title in ink, the rest in grey. */
 .about-facts {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-top: 1px solid var(--hairline-strong);
+  gap: var(--s-6) var(--gutter);
 }
-.about-block { padding-block: var(--s-6); min-width: 0; }
-.about-block + .about-block { border-top: 1px solid var(--hairline); }
-
-.about-edu p { margin: 0; }
-.about-edu-degree { font: 500 22px/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); }
-.about-edu-school { margin-top: var(--s-1) !important; font-size: 16px; color: var(--color-ink); }
-.about-edu-meta { margin-top: var(--s-1) !important; font-size: var(--t-small); color: var(--ink-2); }
-
-.about-ach { margin: 0; padding: 0; list-style: none; }
-.about-ach li {
+.about-tile { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+.about-scene {
+  position: relative;
+  flex: 1;
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  column-gap: var(--s-4);
-  padding-block: var(--s-3);
+  place-items: center;
+  min-height: 380px;
+  padding: var(--s-6) var(--s-5);
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--scene) var(--scene-pos, center) / cover no-repeat, #cfe2f3;
 }
-.about-ach li:first-child { padding-top: 0; }
-.about-ach li + li { border-top: 1px solid var(--hairline); }
-.about-ach-mark {
-  grid-row: span 2;
-  font: 500 20px/1.15 var(--font-display);
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-ink);
+.about-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  pointer-events: none;
 }
-.about-ach-title { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--color-ink); }
-.about-ach-note { font-size: var(--t-caption); line-height: 1.45; color: var(--ink-2); }
+.about-cap {
+  margin-top: var(--s-4);
+  padding-inline: 4px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+.about-cap strong { font-weight: 600; color: var(--color-ink); }
 
-.about-dl { margin: 0; }
-.about-dl > div {
+/* Glass: translucent white with a bright top edge, no drop shadow, so nothing
+   looks pasted on. No backdrop blur: the photo is soft already, and blurring
+   behind dozens of elements on every scroll frame made the page stutter. */
+.about-glass {
+  background: rgb(255 255 255 / 0.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 0 0 1px rgb(255 255 255 / 0.45);
+}
+
+/* Education: the degree set straight on the sky, the years on a glass rail */
+.about-edu { width: 100%; max-width: 330px; display: grid; justify-items: start; }
+.about-edu-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 12px 0 9px;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 500; color: rgb(15 23 42 / 0.75);
+}
+.about-edu-degree {
+  margin: 14px 0 0;
+  font: 600 clamp(26px, 2.4vw, 32px) / 1.05 var(--font-display);
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+.about-edu-school { margin: 6px 0 0; font-size: 15px; color: rgb(15 23 42 / 0.7); }
+.about-edu-track {
+  position: relative;
+  isolation: isolate;
+  justify-self: stretch;
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: var(--s-3);
-  align-items: baseline;
-  padding-block: var(--s-2);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 22px 0 0;
+  padding: 12px 8px 10px;
+  border-radius: 14px;
+  list-style: none;
 }
-.about-dl > div:first-child { padding-top: 0; }
-.about-dl > div + div { border-top: 1px solid var(--hairline); }
-.about-dl dt { font-size: var(--t-caption); font-weight: 600; color: var(--ink-2); }
-.about-dl dd { margin: 0; }
-.about-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.about-edu-track li {
+  position: relative;
+  display: grid; justify-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500; color: rgb(15 23 42 / 0.65);
+}
+.about-edu-track li::before {
+  content: '';
+  width: 8px; height: 8px; border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.45);
+}
+.about-edu-track li + li::after {
+  content: '';
+  position: absolute;
+  top: 3px; right: 50%; width: 100%; height: 2px;
+  margin-right: 6px;
+  background: rgb(255 255 255 / 0.75);
+  z-index: -1;
+}
 
-/* The way out */
+/* Along the way: three glass rows */
+.about-way { width: 100%; max-width: 380px; margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.about-way li { display: flex; align-items: center; gap: 12px; padding: 11px 14px 11px 11px; border-radius: 16px; }
+.about-way-ico {
+  display: grid; place-items: center; flex: none;
+  width: 34px; height: 34px; border-radius: 11px;
+  background: rgb(255 255 255 / 0.7);
+  color: #0f172a;
+  --icon-tint: #0f172a; --icon-tint-opacity: 0.1;
+}
+.about-way-t { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; color: #0f172a; }
+.about-way-n { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: rgb(15 23 42 / 0.68); }
+
+/* What I work with: glass pills, each keeping its colour as a dot */
+.about-tools { width: 100%; max-width: 360px; display: grid; gap: 14px; }
+.about-tools-k { display: block; margin: 0 0 7px 2px; font-size: 12px; font-weight: 600; color: rgb(15 23 42 / 0.62); }
+.about-tools-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.about-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 10px 0 9px;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 500; color: #0f172a;
+  background: rgb(255 255 255 / 0.58);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+}
+.about-pill::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--dot, #8a857c); }
+
 .about-end {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-7);
   padding-top: var(--s-4);
   border-top: 1px solid var(--hairline-strong);
 }
@@ -115,15 +181,9 @@
 }
 .about-next:hover span:first-child { text-decoration-color: currentColor; }
 
-@media (max-width: 767px) {
-  .about-dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); padding-block: var(--s-3); }
-}
-
 @media (min-width: 768px) {
-  .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .about-skills { grid-column: 1 / -1; }
-  .about-block + .about-block { border-top: 0; }
-  .about-skills { border-top: 1px solid var(--hairline) !important; }
+  .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-tile:last-child { grid-column: 1 / -1; }
 }
 
 @media (min-width: 1024px) {
@@ -134,10 +194,12 @@
   }
   .about-essay { grid-column: 1 / span 6; }
   .about-aside { grid-column: 8 / span 5; }
-  .about-facts { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .about-edu { grid-column: 1 / span 3; }
-  .about-recog { grid-column: 4 / span 4; }
-  .about-skills { grid-column: 8 / span 5; border-top: 0 !important; }
+  .about-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-tile:last-child { grid-column: auto; }
+  .about-scene { min-height: 460px; padding-inline: var(--s-4); }
+  /* scenes share one height and captions start on one line, whatever their length */
+  .about-facts { grid-template-rows: auto auto; row-gap: 0; }
+  .about-tile { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
 }
 
 /* GitHub graph */

@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects } from '../../data/mock';
 import { ArrowUpRightIcon, GithubIcon, ArchiveIcon, CopyIcon, CheckIcon } from '../icons';
+import { LightningBolt, CurlyArrow } from '../stickers';
+import { NexusVisual, MotionVisual, CliVisual, AnimBitsVisual } from './WorkVisuals';
 import './Work.css';
 
 /* Work: an asymmetric bento. palate, the newest and the flagship, leads (cols 1–8, two rows).
    Nexus and Motion Icons stack beside it; the inverted CLI tile and AnimBits share the last
-   row. Every tile: name + tagline, its real figure, a detail crop of the shipped thing, links. */
+   row. Every tile: name + tagline, its real figure, a picture of the shipped thing, links.
+   palate shows its real screenshot; the smaller tiles show live visuals (WorkVisuals.jsx),
+   which read at tile size where a shrunken screenshot would not. */
 
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 const PALATE = byId[9];
@@ -72,10 +76,10 @@ function Links({ project, dark = false }) {
   );
 }
 
-function Stat({ stat, dark = false }) {
+function Stat({ stat, dark = false, sticker = null }) {
   return (
     <p className={`work-stat num ${dark ? 'is-dark' : ''}`}>
-      <span className="work-stat-value">{stat.value}</span>
+      <span className="work-stat-value">{sticker}{stat.value}</span>
       <span className="work-stat-label">{stat.label}</span>
     </p>
   );
@@ -151,7 +155,7 @@ function PalateTile() {
             <h3 id="work-palate" className="work-name work-name--lead">{PALATE.title}</h3>
             <p className="work-tagline work-tagline--lead">{PALATE.tagline}, {PALATE.year}.</p>
           </div>
-          <Stat stat={PALATE.stat} />
+          <Stat stat={PALATE.stat} sticker={<LightningBolt size={38} rotate={12} className="work-bolt" />} />
         </div>
         <p className="work-desc">
           Your coding agent gets a screen 80% of the way; palate does the last 20%, checking every
@@ -162,8 +166,8 @@ function PalateTile() {
       <div className="work-slot work-slot--lead">
         <Shot
           src={PALATE.image}
-          size={[2400, 1350]}
-          box={[444, 300, 1512, 756]}
+          size={[1600, 900]}
+          box={[310, 140, 980, 612]}
           fill="#5d6863"
           align="center"
           alt="palate.sh: 'Design intelligence for coding agents, and it grows with you.', a waitlist form, and the agents it works inside: Claude Code, Codex, Cursor, Windsurf, Gemini CLI."
@@ -182,14 +186,7 @@ function NexusTile() {
         <Links project={NEXUS} />
       </div>
       <div className="work-slot">
-        <Shot
-          src={NEXUS.image}
-          box={[200, 126, 612, 166]}
-          fill="#0e1014"
-          align="center"
-          alt="Nexus site: 'AI-powered Linux assistant. Your terminal, supercharged with multi-brain agents, memory, and safe execution.'"
-          className="work-shot--frame"
-        />
+        <NexusVisual />
       </div>
     </article>
   );
@@ -197,20 +194,13 @@ function NexusTile() {
 
 function MotionTile() {
   return (
-    <article className="work-tile work-tile--c work-tile--tint work-tile--hover" aria-labelledby="work-motion">
+    <article className="work-tile work-tile--c work-tile--tint" aria-labelledby="work-motion">
       <div className="work-pad">
         <Caption project={MOTION} id="work-motion" />
         <Links project={MOTION} />
       </div>
       <div className="work-slot">
-        <Shot
-          src={MOTION.image}
-          box={[310, 184, 600, 196]}
-          fill="#f3f4f6"
-          align="center"
-          alt="Motion Icons site: '3500+ Animated Icons', 'Beautiful Icons. Built for Motion.'"
-          className="work-shot--frame work-lift"
-        />
+        <MotionVisual />
       </div>
     </article>
   );
@@ -223,42 +213,38 @@ function CliTile() {
         <Caption project={CLI} id="work-cli" dark nowrap />
         <Links project={CLI} dark />
         <div className="work-cmd-wrap">
+          <span className="work-try" aria-hidden="true">
+            <span className="work-try-text">try it</span>
+            <CurlyArrow size={72} rotate={112} />
+          </span>
           <Command text="npx create-vite-shadcn-app" />
         </div>
       </div>
       <div className="work-slot">
-        <Shot
-          src={CLI.image}
-          box={[784, 444, 304, 64]}
-          fill="#fff"
-          align="center"
-          alt="The package's npm page: 450 downloads in the week of 30 December 2024, with its weekly download sparkline."
-          className="work-shot--frame"
-        />
+        <CliVisual />
       </div>
     </article>
   );
 }
 
+/* The categories AnimBits ships, as named on its site */
+const ANIMBITS_CATEGORIES = ['Text', 'Icons', 'Lists', 'Cards', 'Buttons', 'Transitions', 'Loaders', 'Pages', 'Hooks'];
+
 function AnimBitsTile() {
   return (
-    <article className="work-tile work-tile--e work-tile--hover" aria-labelledby="work-animbits">
+    <article className="work-tile work-tile--e" aria-labelledby="work-animbits">
       <div className="work-pad work-pad--side">
         <Caption project={ANIMBITS} id="work-animbits" />
         <p className="work-desc work-desc--small hidden lg:block">
           Framer Motion components in TypeScript, each installed with one shadcn CLI command.
         </p>
+        <ul className="work-cats" aria-label="Component categories">
+          {ANIMBITS_CATEGORIES.map((c) => <li key={c}>{c}</li>)}
+        </ul>
         <Links project={ANIMBITS} />
       </div>
       <div className="work-slot work-slot--side">
-        <Shot
-          src={ANIMBITS.image}
-          box={[340, 244, 550, 296]}
-          fill="#fff"
-          align="center"
-          alt="AnimBits site: 'The Foundation for Your Animation System', Getting Started and Star on GitHub buttons, and its stack: Next.js, React, Tailwind, Framer Motion, TypeScript."
-          className="work-shot--frame work-lift"
-        />
+        <AnimBitsVisual />
       </div>
     </article>
   );
@@ -276,7 +262,7 @@ export default function Work() {
           </h2>
           <p className="lead max-w-[36ch] lg:col-span-4 lg:col-start-9 lg:pb-2">
             A design tool for coding agents, an AI assistant for the terminal, two React libraries and a CLI
-            with 15K+ npm downloads between them.
+            with 16K+ npm downloads between them.
           </p>
         </header>
 

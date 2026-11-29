@@ -71,6 +71,9 @@
   text-wrap: balance;
 }
 .ft-sign {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
   margin-top: var(--s-4);
   margin-left: -4px;
   height: 64px;
@@ -228,6 +231,7 @@
 .ft-meta a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 160ms ease, color 160ms ease; }
 .ft-meta a:hover { color: var(--color-ink); text-decoration-color: currentColor; }
 .ft-top {
+  white-space: nowrap;
   display: inline-flex; align-items: center; gap: 4px;
   background: none; border: 0; padding: 4px 0; cursor: pointer;
   font: inherit; color: inherit;
@@ -282,3 +286,4 @@
   .ft-stamp-link:hover .ft-stamp-shadow--back { transform: rotate(7deg); }
 }
 
+.ft-coffee { flex: none; margin-top: -10px; pointer-events: none; }

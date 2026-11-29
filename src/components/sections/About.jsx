@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { personalInfo, projects, socialLinks } from '../../data/mock';
-import { SolidStar, Trophy } from '../stickers';
-import { ArrowRightIcon, ArrowUpRightIcon, FileIcon, GithubIcon } from '../icons';
+import { SolidStar } from '../stickers';
+import { ArrowRightIcon, ArrowUpRightIcon, FileIcon, GithubIcon, GradCapIcon, MedalIcon, BranchIcon, LayersIcon } from '../icons';
 import { tagTone } from '../../lib/tags';
+import skyHero from '../../assets/sky/sky-hero.webp';
+import skyHeroPortrait from '../../assets/sky/sky-hero-portrait.webp';
+import skyContactPortrait from '../../assets/sky/sky-contact-portrait.webp';
 import './About.css';
 
 const RESUME_URL = 'https://drive.google.com/file/d/1OYbuD4SnNmj66oBbIUDphRdyuQofLS5t/view?usp=sharing';
@@ -198,14 +201,35 @@ function GitHubCard() {
   );
 }
 
+/* Each technology keeps its tag colour as a dot on the glass pill */
+const DOT = { sky: '#3b82f6', lilac: '#7c5cdb', butter: '#d9a514', mint: '#14a394', sage: '#4c9a43', peach: '#e2773a', rose: '#d9487e', stone: '#8a857c' };
+
 const ACHIEVEMENTS = [
-  { mark: 'Runner-up', title: 'HackCrux 2025', note: 'Hackathon at LNMIIT' },
-  { mark: 'GSSoC', title: 'GirlScript Summer of Code 2024', note: 'Contributed to an open-source hiring portal' },
-  { mark: '25+', title: 'Personal projects', note: 'Built, shipped and kept learning from' },
+  { Icon: MedalIcon, title: 'HackCrux 2025', note: 'Runner-up · hackathon at LNMIIT' },
+  { Icon: BranchIcon, title: 'GirlScript Summer of Code 2024', note: 'Contributed to an open-source hiring portal' },
+  { Icon: LayersIcon, title: '25+ personal projects', note: 'Built, shipped and kept learning from' },
 ];
+
+/* Each fact is a scene: one of the site's sky photos with the facts set on
+   it in frosted glass, so they read as part of the sky, and a two-tone
+   caption underneath. */
+function Fact({ sky, pos, title, line, children }) {
+  return (
+    <figure className="about-tile">
+      <div className="about-scene" style={{ '--scene': `url(${sky})`, '--scene-pos': pos }}>
+        {children}
+      </div>
+      <figcaption className="about-cap">
+        <strong>{title}</strong> {line}
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function About() {
   const { education, skills } = personalInfo;
+  const [from, to] = education.period.match(/\d{4}/g).map(Number);
+  const YEARS = Array.from({ length: to - from + 1 }, (_, i) => from + i);
   const motion = projects.find((p) => p.title === 'Motion Icons');
   const animbits = projects.find((p) => p.title === 'AnimBits');
 
@@ -244,44 +268,43 @@ export default function About() {
       </div>
 
       <div className="about-facts">
-        <div className="about-block about-edu">
-          <h3 className="about-label">Education</h3>
-          <p className="about-edu-degree">{education.degree}</p>
-          <p className="about-edu-school">{education.school}</p>
-          <p className="about-edu-meta"><span className="num">{education.period}</span> · {education.place}</p>
-        </div>
+        <Fact sky={skyHeroPortrait} pos="50% 60%" title="Education." line={`Four years of engineering in ${education.place}.`}>
+          <div className="about-edu">
+            <span className="about-glass about-edu-chip"><GradCapIcon className="h-[18px] w-[18px]" /> Degree · <span className="num">{education.period}</span></span>
+            <p className="about-edu-degree">{education.degree}</p>
+            <p className="about-edu-school">{education.school}</p>
+            <ol className="about-glass about-edu-track" aria-label={education.period}>
+              {YEARS.map((y) => <li key={y} className="num">’{String(y).slice(2)}</li>)}
+            </ol>
+          </div>
+        </Fact>
 
-        <div className="about-block about-recog">
-          <h3 className="about-label">
-            Along the way
-            <Trophy size={34} rotate={-8} className="about-trophy" />
-          </h3>
-          <ul className="about-ach">
+        <Fact sky={skyContactPortrait} pos="50% 50%" title="Along the way." line="A hackathon podium, open source, and plenty of my own.">
+          <ul className="about-way">
             {ACHIEVEMENTS.map((a) => (
-              <li key={a.title}>
-                <span className="about-ach-mark">{a.mark}</span>
-                <span className="about-ach-title">{a.title}</span>
-                <span className="about-ach-note">{a.note}</span>
+              <li key={a.title} className="about-glass">
+                <span className="about-way-ico" aria-hidden="true"><a.Icon className="h-[18px] w-[18px]" /></span>
+                <span className="min-w-0">
+                  <span className="about-way-t">{a.title}</span>
+                  <span className="about-way-n">{a.note}</span>
+                </span>
               </li>
             ))}
           </ul>
-        </div>
+        </Fact>
 
-        <div className="about-block about-skills">
-          <h3 className="about-label">What I work with</h3>
-          <dl className="about-dl">
+        <Fact sky={skyHero} pos="60% 40%" title="What I work with." line="TypeScript and React up front, Node and Postgres behind, PyTorch for the models.">
+          <div className="about-tools">
             {Object.entries(skills).map(([group, items]) => (
               <div key={group}>
-                <dt>{group}</dt>
-                <dd>
-                  <ul className="about-tags">
-                    {items.map((s) => <li key={s} className="tag" data-tone={tagTone(s)}>{s}</li>)}
-                  </ul>
-                </dd>
+                <span className="about-tools-k">{group}</span>
+                <ul className="about-tools-list">
+                  {items.map((s) => <li key={s} className="about-pill" style={{ '--dot': DOT[tagTone(s)] }}>{s}</li>)}
+                </ul>
               </div>
             ))}
-          </dl>
-        </div>
+          </div>
+        </Fact>
       </div>
 
       <div className="about-end">

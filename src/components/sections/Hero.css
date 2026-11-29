@@ -320,10 +320,10 @@
   object-position: top center;
   opacity: 0;
   transform: scale(1.02);
-  filter: blur(2px);
-  transition: opacity 360ms var(--ease-out-strong), transform 600ms var(--ease-out-strong), filter 360ms var(--ease-out-strong);
+  visibility: hidden; /* hidden shots are not painted or composited at all */
+  transition: opacity 360ms var(--ease-out-strong), transform 600ms var(--ease-out-strong), visibility 0s linear 360ms;
 }
-.viewer-shot img.is-active { opacity: 1; transform: none; filter: none; }
+.viewer-shot img.is-active { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
 
 @keyframes viewer-in {
   from { opacity: 0; transform: translateY(4px); }
@@ -412,3 +412,27 @@
   .viewer-item { padding: 13px 12px; }
   .viewer-glance { margin-top: var(--s-4); padding-top: var(--s-5); }
 }
+
+/* "good", underlined by hand once the headline has landed */
+.hero-good { position: relative; white-space: nowrap; }
+.hero-squiggle {
+  position: absolute;
+  left: -3%;
+  width: 106%;
+  top: 88%;
+  height: 0.24em;
+  overflow: visible;
+  pointer-events: none;
+}
+.hero-squiggle path {
+  stroke: var(--color-accent);
+  stroke-width: 0.065em;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: squiggle-in 520ms 620ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.hero-squiggle path + path { stroke-width: 0.05em; opacity: 0.85; animation-delay: 1080ms; animation-duration: 380ms; }
+@keyframes squiggle-in { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-squiggle path { animation: none; stroke-dashoffset: 0; } }

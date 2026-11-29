@@ -84,7 +84,7 @@ function AdvranProof() {
         </figcaption>
         <div className="xr-dots" role="img" aria-label="42 of 45 AI-generated calls flagged; 0 of 12 real callers flagged">
           {Array.from({ length: 45 }, (_, i) => (
-            <span key={i} className={i < 42 ? 'is-hit' : 'is-miss'} style={{ '--i': i }} />
+            <span key={i} className={i < 42 ? 'is-hit' : 'is-miss'} />
           ))}
         </div>
         <div className="xr-dots-real" aria-hidden="true">
@@ -99,7 +99,7 @@ function AdvranProof() {
         <figcaption>
           <span className="xr-tile-k">PII detection model</span>
           <span className="xr-tile-v num">90–93<span>%</span></span>
-          <span className="xr-tile-s">detection performance, fine-tuned</span>
+          <span className="xr-tile-s">detection performance, fine‑tuned</span>
         </figcaption>
         <div className="xr-range" role="img" aria-label="Detection performance between 90 and 93 percent">
           <span className="xr-range-band" style={{ left: '90%', width: '3%' }} />
@@ -278,6 +278,7 @@ export default function Experience() {
           })}
         </div>
       </div>
+      <div className="xp-seam" aria-hidden="true" />
     </section>
   );
 }

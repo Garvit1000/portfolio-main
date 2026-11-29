@@ -67,3 +67,11 @@ export const ArchiveIcon = make('box', 'ArchiveIcon');
 export const GithubIcon = brand(GithubMark, 'GithubIcon');
 export const LinkedinIcon = brand(Linkedin01Icon, 'LinkedinIcon');
 export const XIcon = brand(NewTwitterIcon, 'XIcon');
+
+export const GradCapIcon = make('graduation-cap', 'GradCapIcon');
+export const FlagIcon = make('flag', 'FlagIcon');
+export const TerminalIcon = make('terminal', 'TerminalIcon');
+export const MedalIcon = make('medal', 'MedalIcon');
+export const BranchIcon = make('git-branch', 'BranchIcon');
+export const LayersIcon = make('layers', 'LayersIcon');
+export const SparkleIcon = make('sparkle', 'SparkleIcon');

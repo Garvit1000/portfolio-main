@@ -16,14 +16,14 @@ const GROUPS = [
   ['#work .work-tile', 70],
   ['#about .about-title', 0],
   ['#about .about-lead', 0],
-  ['#about .about-block', 70],
+  ['#about .about-tile', 80],
   ['#contact .contact__copy', 0],
   ['#contact .contact__foot', 0],
   ['#experience .xr-proof', 0],
 ];
 
 const MAX_STAGGER = 280;
-const DONE_AFTER = 700; // longest reveal transition, in ms
+const DONE_AFTER = 1100; // longer than the slowest reveal (the dot grid ends ~900ms in)
 
 export function useReveal() {
   useLayoutEffect(() => {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { personalInfo, projects } from '../../data/mock';
 import { Signature } from '../ui/Signature';
+import { Squiggle } from '../ui/Squiggle';
 import { MailIcon, ArrowDownIcon, ArrowUpRightIcon, GithubIcon } from '../icons';
 import skyHero from '../../assets/sky/sky-hero.webp';
 import skyHeroPortrait from '../../assets/sky/sky-hero-portrait.webp';
@@ -260,7 +261,7 @@ export default function Hero() {
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <div className="container-page hero-lockup">
         <h1 id="hero-title" className="hero-title h-two-tone">
-          I build web products <span className="tone-2">that feel good to use.</span>
+          I build web products <span className="tone-2">that feel <span className="hero-good">good<Squiggle className="hero-squiggle" /></span> to use.</span>
         </h1>
         <p className="hero-lead">
           Full stack developer at Advran. I ship interfaces, APIs and the ML models behind them.

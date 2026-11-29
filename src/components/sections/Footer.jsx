@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { socialLinks, personalInfo } from '../../data/mock';
 import { Signature } from '../ui/Signature';
+import { IcedCoffee } from '../stickers';
 import { ArrowUpRightIcon, ArrowUpIcon } from '../icons';
 import palateLogo from '../../assets/logos/projects/palate.svg';
 import skyHero from '../../assets/sky/sky-hero.webp';
@@ -86,6 +87,7 @@ export default function Footer() {
             </p>
             <div className="ft-sign">
               <Signature text="Garvit Joshi" fontSize={30} duration={1.2} inView label="Signed, Garvit Joshi" />
+              <IcedCoffee size={52} rotate={8} className="ft-coffee" />
             </div>
             <Now />
           </div>

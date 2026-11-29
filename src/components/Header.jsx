@@ -36,7 +36,7 @@ export default function Header() {
   return (
     <header
       className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-200 ${
-        scrolled || open ? 'bg-white/85 backdrop-blur-md shadow-[0_1px_0_var(--hairline)]' : 'bg-transparent'
+        scrolled || open ? 'bg-white/95 shadow-[0_1px_0_var(--hairline)]' : 'bg-transparent'
       }`}
     >
       <div className="container-page grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center gap-4">

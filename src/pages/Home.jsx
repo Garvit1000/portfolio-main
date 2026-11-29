@@ -7,6 +7,7 @@ import Contact from '../components/sections/Contact';
 import Footer from '../components/sections/Footer';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { useReveal } from '../hooks/useReveal';
+import { SectionMark } from '../components/ui/SectionMark';
 
 export default function Home() {
   useSmoothScroll();
@@ -19,6 +20,7 @@ export default function Home() {
         <Hero />
         <Experience />
         <Work />
+        <SectionMark />
         <About />
         <Contact />
       </main>
