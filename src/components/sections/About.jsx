@@ -4,9 +4,9 @@ import { personalInfo, projects, socialLinks } from '../../data/mock';
 import { SolidStar } from '../stickers';
 import { ArrowRightIcon, ArrowUpRightIcon, FileIcon, GithubIcon, GradCapIcon, MedalIcon, BranchIcon, LayersIcon } from '../icons';
 import { tagTone } from '../../lib/tags';
-import skyHero from '../../assets/sky/sky-hero.webp';
-import skyHeroPortrait from '../../assets/sky/sky-hero-portrait.webp';
-import skyContactPortrait from '../../assets/sky/sky-contact-portrait.webp';
+import educationSky from '../../assets/sky/about-education.webp';
+import achievementsSky from '../../assets/sky/about-achievements.webp';
+import toolsSky from '../../assets/sky/about-tools.webp';
 import './About.css';
 
 const RESUME_URL = 'https://drive.google.com/file/d/1OYbuD4SnNmj66oBbIUDphRdyuQofLS5t/view?usp=sharing';
@@ -269,7 +269,7 @@ export default function About() {
       </div>
 
       <div className="about-facts">
-        <Fact sky={skyHeroPortrait} pos="50% 60%" title="Education." line={`Four years of engineering in ${education.place}.`}>
+        <Fact sky={educationSky} pos="50% 60%" title="Education." line={`Four years of engineering in ${education.place}.`}>
           <div className="about-edu">
             <span className="about-glass about-edu-chip"><GradCapIcon className="h-[18px] w-[18px]" /> Degree · <span className="num">{education.period}</span></span>
             <p className="about-edu-degree">{education.degree}</p>
@@ -280,7 +280,7 @@ export default function About() {
           </div>
         </Fact>
 
-        <Fact sky={skyContactPortrait} pos="50% 50%" title="Along the way." line="A hackathon podium, open source, and plenty of my own.">
+        <Fact sky={achievementsSky} pos="50% 50%" title="Along the way." line="A hackathon podium, open source, and plenty of my own.">
           <ul className="about-way">
             {ACHIEVEMENTS.map((a) => (
               <li key={a.title} className="about-glass">
@@ -294,7 +294,7 @@ export default function About() {
           </ul>
         </Fact>
 
-        <Fact sky={skyHero} pos="60% 40%" title="What I work with." line="TypeScript and React up front, Node and Postgres behind, PyTorch for the models.">
+        <Fact sky={toolsSky} pos="60% 40%" title="What I work with." line="TypeScript and React up front, Node and Postgres behind, PyTorch for the models.">
           <div className="about-tools">
             {Object.entries(skills).map(([group, items]) => (
               <div key={group}>

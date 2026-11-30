@@ -54,7 +54,15 @@
   border-radius: 22px;
   overflow: hidden;
   isolation: isolate;
-  background: var(--scene) var(--scene-pos, center) / cover no-repeat, #cfe2f3;
+  background: #cfe2f3;
+}
+.about-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--scene) var(--scene-pos, center) / cover no-repeat;
+  image-rendering: pixelated;
 }
 .about-scene::after {
   content: '';
@@ -75,8 +83,7 @@
 .about-cap strong { font-weight: 600; color: var(--color-ink); }
 
 /* Glass: translucent white with a bright top edge, no drop shadow, so nothing
-   looks pasted on. No backdrop blur: the photo is soft already, and blurring
-   behind dozens of elements on every scroll frame made the page stutter. */
+   looks pasted on. Backdrop blur would soften the dither and add scroll cost. */
 .about-glass {
   background: rgb(255 255 255 / 0.5);
   box-shadow:
