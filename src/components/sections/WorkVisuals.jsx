@@ -1,11 +1,61 @@
 import { useRef, useState } from 'react';
+import { ArrowRightIcon, CheckIcon } from '../icons';
+import palateArtwork from '../../assets/palate-wivenhoe.jpg';
+import palateLogo from '../../assets/logos/projects/palate.svg';
 import './WorkVisuals.css';
 
 /* Live product fragments for the Work tiles, in place of screenshots.
    Each fragment sits straight in its tile (no card inside a card) and runs off
    the tile's bottom edge, so only filler rows are cut, never words. Content
    comes from each project's own site and README. One motion per tile, on
-   hover only, and none under reduced motion. */
+   hover or interaction, and none under reduced motion. */
+
+// Compact version of the PointDemo on palate.sh.
+export function PalateVisual() {
+  const [applied, setApplied] = useState(false);
+
+  return (
+    <div className="wv-frame wv-palate" data-applied={applied}>
+      <div className="wv-palate-sitebar">
+        <a className="wv-palate-brand" href="https://palate.sh" target="_blank" rel="noreferrer">
+          <img src={palateLogo} width="17" height="17" alt="" />
+          palate
+        </a>
+        <a href="https://palate.sh/#demo" target="_blank" rel="noreferrer">See it work</a>
+        <a href="https://palate.sh/docs" target="_blank" rel="noreferrer">Docs</a>
+      </div>
+      <div className="wv-palate-stage">
+        {/* Wivenhoe Park, Essex (1816), John Constable, National Gallery of Art. */}
+        <img className="wv-palate-art" src={palateArtwork} width="2400" height="1296" alt="" loading="lazy" decoding="async" />
+        <div className="wv-palate-page">
+          <div className="wv-palate-selection">
+            <p className="wv-palate-headline">Design intelligence for coding agents, and it grows with you.</p>
+            <span className="wv-palate-pin" aria-hidden="true">
+              {applied ? <CheckIcon className="h-3.5 w-3.5" /> : '1'}
+            </span>
+          </div>
+          <p className="wv-palate-summary">Your agent gets a screen 80% of the way. palate helps finish the last 20%.</p>
+          <a className="wv-palate-join" href="https://palate.sh/#signup" target="_blank" rel="noreferrer">
+            Join the waitlist <ArrowRightIcon className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+      <div className="wv-palate-request">
+        <span className="wv-palate-pin" aria-hidden="true">
+          {applied ? <CheckIcon className="h-3.5 w-3.5" /> : '1'}
+        </span>
+        <div className="wv-palate-note">
+          <p className="wv-palate-status" role="status">{applied ? 'Headline updated' : 'Pinned to headline'}</p>
+          <p className="wv-palate-feedback">Make the headline semibold so it reads first.</p>
+        </div>
+        <button type="button" onClick={() => setApplied((value) => !value)}>
+          {applied ? 'Reset preview' : 'Apply change'}
+          {!applied && <ArrowRightIcon className="h-4 w-4" />}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 /* ── Nexus: one request, planned and checked ─────────────────────── */
 export function NexusVisual() {

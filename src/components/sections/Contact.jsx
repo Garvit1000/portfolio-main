@@ -1,3 +1,4 @@
+import { SpecimenHeading } from '../ui/SpecimenHeading';
 import { useEffect, useRef, useState } from 'react';
 import { personalInfo, socialLinks } from '../../data/mock';
 import {
@@ -179,7 +180,7 @@ export default function Contact() {
             <PaperPlane size={64} rotate={-14} />
           </div>
 
-          <h2 id="contact-title" className="contact__title">Have something in mind?</h2>
+          <SpecimenHeading id="contact-title" className="contact__title">Have something in mind?</SpecimenHeading>
           <p className="contact__lead">
             A product to build, a role to fill, or a rough idea worth talking through.
             Email is the best way to reach me.

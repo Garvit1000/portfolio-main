@@ -1,44 +1,17 @@
+import { SpecimenHeading } from '../ui/SpecimenHeading';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { personalInfo, projects } from '../../data/mock';
 import { Signature } from '../ui/Signature';
-import { Squiggle } from '../ui/Squiggle';
 import { MailIcon, ArrowDownIcon, ArrowUpRightIcon, GithubIcon } from '../icons';
 import skyHero from '../../assets/sky/sky-hero.webp';
 import skyHeroPortrait from '../../assets/sky/sky-hero-portrait.webp';
 import ditherFade from '../../assets/sky/dither-fade.png';
-import palateLogo from '../../assets/logos/projects/palate.svg';
-import nexusLogo from '../../assets/logos/projects/nexus.svg';
-import motionLogo from '../../assets/logos/projects/motion-icons.png';
-import animbitsLogo from '../../assets/logos/projects/animbits.svg';
+import advranLogo from '../../assets/logos/advran.png';
+import { ProjectLogo, ProjectName } from '../ui/ProjectName';
 import { tagTone } from '../../lib/tags';
 import './Hero.css';
 
 const CYCLE_MS = 6000;
-
-/* Each project's own logo, taken from its live site. The CLI has no logo,
-   so it gets a terminal prompt in the npm-package style. */
-const LOGOS = {
-  9: { src: palateLogo, tone: 'light' },
-  8: { src: nexusLogo, tone: 'dark' },
-  2: { src: motionLogo, tone: 'light', pad: 4 },
-  1: { src: animbitsLogo, tone: 'light', pad: 4 },
-};
-
-function ProjectLogo({ id, size = 'md' }) {
-  const logo = LOGOS[id];
-  if (!logo) {
-    return (
-      <span className={`viewer-logo is-dark is-${size}`} aria-hidden="true">
-        <span className="viewer-prompt">&gt;_</span>
-      </span>
-    );
-  }
-  return (
-    <span className={`viewer-logo is-${logo.tone} is-${size}`} aria-hidden="true" style={logo.pad ? { padding: logo.pad } : undefined}>
-      <img src={logo.src} alt="" width="40" height="40" decoding="async" />
-    </span>
-  );
-}
 
 /* Real totals across the published npm packages (api.npmjs.org, Nov 2026):
    motion-icons-react 14,495 + create-vite-shadcn-app 1,215 + @palate/cli 571 */
@@ -201,7 +174,7 @@ function Viewer() {
           <div className="viewer-head" key={p.id}>
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">
-                <p className="viewer-title">{p.title}</p>
+                <p className="viewer-title min-w-0"><ProjectName project={p} /></p>
                 {p.stat?.value === 'New' ? <span className="viewer-badge">New</span> : <span className="viewer-year num">{p.year}</span>}
               </div>
               <p className="viewer-tagline">{p.tagline}</p>
@@ -260,11 +233,25 @@ export default function Hero() {
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <div className="container-page hero-lockup">
-        <h1 id="hero-title" className="hero-title h-two-tone">
-          I build web products <span className="tone-2">that feel <span className="hero-good">good<Squiggle className="hero-squiggle" /></span> to use.</span>
-        </h1>
+        <SpecimenHeading as="h1" id="hero-title" className="hero-title h-two-tone">
+          I build web products{' '}
+          <span className="tone-2">
+            that feel{' '}
+            <span className="hero-good">
+              <span className="sr-only">good</span>
+              <span className="hero-good-letters" aria-hidden="true" data-specimen-include>
+                <span>g</span><span>o</span><span>o</span><span>d</span>
+              </span>
+            </span>{' '}
+            to use.
+          </span>
+        </SpecimenHeading>
         <p className="hero-lead">
-          Full stack developer at Advran. I ship interfaces, APIs and the ML models behind them.
+          Full stack developer at{' '}
+          <span className="inline-brand whitespace-nowrap">
+            <img src={advranLogo} alt="" width="20" height="20" />
+            Advran
+          </span>. I ship interfaces, APIs and the ML models behind them.
         </p>
         <div className="hero-actions">
           <a className="btn-primary" href={`mailto:${personalInfo.email}`}>

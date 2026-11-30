@@ -1,3 +1,4 @@
+import { SpecimenHeading } from '../ui/SpecimenHeading';
 import { useRef, useState } from 'react';
 import { experience } from '../../data/mock';
 import { ArrowRightIcon, PinIcon } from '../icons';
@@ -153,7 +154,7 @@ export default function Experience() {
     return (
       <section id="experience" className="section bg-surface">
         <div className="container-page">
-          <h2 className="h2">Where I&rsquo;ve worked.</h2>
+          <SpecimenHeading className="h2">Where I&rsquo;ve worked.</SpecimenHeading>
           <p className="lead mt-5">
             Roles will be listed here. Meanwhile, see the <a className="link" href="#work">work</a>.
           </p>
@@ -179,11 +180,11 @@ export default function Experience() {
     <section id="experience" className="section bg-surface" aria-labelledby="experience-title">
       <div className="container-page xp-grid">
         <div className="xp-side">
-          <h2 id="experience-title" className="h2 h-two-tone">
+          <SpecimenHeading id="experience-title" className="h2 h-two-tone">
             Where I&rsquo;ve worked.
             <br />
             <span className="tone-2">Small teams, <span className="xp-nowrap">real products.</span></span>
-          </h2>
+          </SpecimenHeading>
           <p className="xp-count num">
             {roles.length} roles · {fmtPeriod(first.period).split(' – ')[0]} – now
           </p>
@@ -233,7 +234,7 @@ export default function Experience() {
                 className={`xp-card${on ? ' is-on' : ''}`}
               >
                 <header className="xr-head">
-                  <span className="xr-company">
+                  <span className="xr-company inline-brand">
                     <Logo role={r} size="sm" />
                     <span>{r.company}</span>
                   </span>
@@ -251,10 +252,10 @@ export default function Experience() {
                   </span>
                 </header>
 
-                <h3 className="xr-title h-two-tone">
+                <SpecimenHeading as="h3" className="xr-title h-two-tone">
                   {r.position}.<br />
                   <span className="tone-2">{HEADLINES[r.id] ?? ''}</span>
-                </h3>
+                </SpecimenHeading>
 
                 <div className="xr-panel">
                   {r.id === 3 ? <AdvranProof /> : <ShippedList items={SHIPPED[r.id] ?? []} />}

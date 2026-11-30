@@ -1,3 +1,4 @@
+import { SpecimenHeading } from '../ui/SpecimenHeading';
 import { useCallback, useEffect, useState } from 'react';
 import { personalInfo, projects, socialLinks } from '../../data/mock';
 import { SolidStar } from '../stickers';
@@ -235,10 +236,10 @@ export default function About() {
 
   return (
     <section id="about" aria-labelledby="about-title" className="section container-page bg-bg">
-      <h2 id="about-title" className="h2 h-two-tone about-title">
+      <SpecimenHeading id="about-title" className="h2 h-two-tone about-title">
         How I work.{' '}
         <span className="tone-2">End to end, with feel.</span>
-      </h2>
+      </SpecimenHeading>
       <div className="about-lead">
         <div className="about-essay">
           <div className="about-copy">

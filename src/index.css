@@ -75,8 +75,8 @@
   .section-tight { padding-block: var(--section-tight); }
 
   /* Two-tone heading: the first line in ink, the second in grey */
-  .h-two-tone > .tone-2 { color: color-mix(in oklab, var(--color-ink) 60%, var(--color-bg)); }
-  .on-dark .h-two-tone > .tone-2 { color: color-mix(in oklab, #ffffff 48%, var(--color-dark)); }
+  .h-two-tone .tone-2 { color: color-mix(in oklab, var(--color-ink) 60%, var(--color-bg)); }
+  .on-dark .h-two-tone .tone-2 { color: color-mix(in oklab, #ffffff 48%, var(--color-dark)); }
 
   .h2 { font-size: clamp(36px, 4.4vw, var(--t-h2)); }
   .lead { font-size: var(--t-lead); color: var(--color-muted); line-height: 1.45; }
@@ -157,6 +157,54 @@
   .font-display { font-family: var(--font-display); }
   .num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
 }
+
+.inline-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.13em 0.42em 0.13em 0.2em;
+  border-radius: 0.4em;
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  font-weight: 600;
+  line-height: 1.15;
+  vertical-align: -0.22em;
+}
+
+.inline-brand > img {
+  width: 1em;
+  height: 1em;
+  border-radius: 0.24em;
+  flex: none;
+  object-fit: cover;
+}
+
+.project-logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 11px;
+  padding: 8px;
+  background: var(--color-bg);
+  box-shadow: 0 0 0 1px rgb(17 17 17 / 0.08), 0 1px 2px rgb(17 17 17 / 0.06);
+  overflow: hidden;
+}
+.project-logo--padded { padding: 4px; }
+.project-logo img { width: 100%; height: 100%; object-fit: contain; }
+.project-logo.is-dark { background: #0e1116; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06) inset, 0 1px 2px rgb(17 17 17 / 0.12); }
+.project-logo-prompt { font: 600 14px/1 ui-monospace, 'SF Mono', Menlo, monospace; color: #4ade80; letter-spacing: -0.04em; }
+
+.project-name { max-width: 100%; }
+.project-name > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.project-name > .project-logo {
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 0.27em;
+  padding: 0.16em;
+}
+.project-name .project-logo-prompt { font-size: 0.55em; }
 
 /* Lenis smooth scroll */
 html.lenis, html.lenis body { height: auto; }

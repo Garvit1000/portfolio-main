@@ -41,11 +41,11 @@
 /* Caption: name in ink, tagline in grey, figure top-right */
 .work-cap { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s-2) var(--s-4); }
 .work-cap > .min-w-0 { flex: 1 1 8.5rem; }
-.work-name--nowrap { white-space: nowrap; }
 .work-name {
   font-family: var(--font-display); font-size: var(--t-body); font-weight: 600;
   line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance;
 }
+.work-tile--dark .project-name { background: rgb(255 255 255 / 0.12); color: #fff; }
 .work-name--lead { font-size: clamp(28px, 3vw, var(--t-h3)); line-height: 1.05; letter-spacing: -0.03em; }
 .work-tagline { margin-top: 2px; font-size: var(--t-small); line-height: 1.4; color: var(--color-muted); text-wrap: pretty; }
 .work-tagline.is-dark { color: rgb(255 255 255 / 0.66); }
@@ -79,16 +79,8 @@
 .work-links.is-dark .work-link:active { background: rgb(255 255 255 / 0.24); }
 .work-links.is-dark .work-link:focus-visible { outline-color: var(--color-material); }
 
-/* A detail crop, shown whole inside its window frame */
-.work-shot { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--color-surface); }
-.work-shot-crop { position: relative; overflow: hidden; width: 100%; flex: none; }
-.work-shot-crop > img { position: absolute; max-width: none; height: auto; user-select: none; }
-.work-shot--frame { border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--hairline), 0 8px 24px -12px rgb(17 17 17 / 0.25); }
-.work-tile--dark .work-shot--frame { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12); }
-
 /* The slot under the caption: the frame fills it, inset on three sides */
 .work-slot { flex: 1 1 auto; display: flex; padding: 0 var(--s-5) var(--s-5); min-height: 0; }
-.work-slot > .work-shot { flex: 1 1 auto; min-width: 0; }
 @media (max-width: 639px) { .work-slot { padding: 0 20px 20px; } }
 
 /* Lead tile: the frame gets a touch more room */

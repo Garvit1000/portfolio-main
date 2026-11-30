@@ -1,3 +1,4 @@
+import { SpecimenHeading } from '../ui/SpecimenHeading';
 import { useId } from 'react';
 import { socialLinks, personalInfo } from '../../data/mock';
 import { Signature } from '../ui/Signature';
@@ -80,11 +81,11 @@ export default function Footer() {
       <div className="container-page">
         <div className="ft-rule ft-grid">
           <div className="ft-signoff">
-            <p className="ft-thanks h-two-tone">
+            <SpecimenHeading as="p" className="ft-thanks h-two-tone">
               Thanks for scrolling this far.
               <br />
               <span className="tone-2">Let’s make something good.</span>
-            </p>
+            </SpecimenHeading>
             <div className="ft-sign">
               <Signature text="Garvit Joshi" fontSize={30} duration={1.2} inView label="Signed, Garvit Joshi" />
               <IcedCoffee size={52} rotate={8} className="ft-coffee" />

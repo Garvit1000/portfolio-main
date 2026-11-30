@@ -260,8 +260,8 @@
 }
 
 #experience .xr-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
-#experience .xr-company { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--color-ink); }
-#experience .xr-company .xp-logo--sm { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 0 0 1px var(--hairline); }
+#experience .xr-company { font-size: 15px; }
+#experience .xr-company .xp-logo--sm { width: 28px; height: 28px; border-radius: 6px; }
 #experience .xr-meta { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 #experience .xr-pill {
   display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px;

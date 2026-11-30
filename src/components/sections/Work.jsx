@@ -1,15 +1,16 @@
+import { SpecimenHeading } from '../ui/SpecimenHeading';
 import { useEffect, useRef, useState } from 'react';
+import { ProjectName } from '../ui/ProjectName';
 import { projects } from '../../data/mock';
 import { ArrowUpRightIcon, GithubIcon, ArchiveIcon, CopyIcon, CheckIcon } from '../icons';
 import { LightningBolt, CurlyArrow } from '../stickers';
-import { NexusVisual, MotionVisual, CliVisual, AnimBitsVisual } from './WorkVisuals';
+import { PalateVisual, NexusVisual, MotionVisual, CliVisual, AnimBitsVisual } from './WorkVisuals';
 import './Work.css';
 
 /* Work: an asymmetric bento. palate, the newest and the flagship, leads (cols 1–8, two rows).
    Nexus and Motion Icons stack beside it; the inverted CLI tile and AnimBits share the last
    row. Every tile: name + tagline, its real figure, a picture of the shipped thing, links.
-   palate shows its real screenshot; the smaller tiles show live visuals (WorkVisuals.jsx),
-   which read at tile size where a shrunken screenshot would not. */
+   Each demo shows a focused interaction or product detail (WorkVisuals.jsx). */
 
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 const PALATE = byId[9];
@@ -17,36 +18,6 @@ const NEXUS = byId[8];
 const MOTION = byId[2];
 const ANIMBITS = byId[1];
 const CLI = byId[5];
-
-/* A detail crop of a screenshot: box = [x, y, w, h] in source pixels, always shown whole
-   (nothing cut at the frame edge). If the slot runs taller than the crop, the frame's fill
-   continues the screenshot's own background around it. */
-function Shot({ src, alt, size = [1200, 675], box, fill, align = 'start', className = '' }) {
-  const [W, H] = size;
-  const [x, y, w, h] = box;
-  return (
-    <div
-      className={`work-shot ${className}`}
-      style={{ background: fill, justifyContent: align === 'center' ? 'center' : 'flex-start' }}
-    >
-      <div className="work-shot-crop" style={{ aspectRatio: `${w} / ${h}` }}>
-        <img
-          src={src}
-          alt={alt}
-          width={W}
-          height={H}
-          loading="lazy"
-          decoding="async"
-          style={{
-            width: `${(W / w) * 100}%`,
-            left: `${(-x / w) * 100}%`,
-            top: `${(-y / h) * 100}%`,
-          }}
-        />
-      </div>
-    </div>
-  );
-}
 
 /* Visit · Code · npm as small labelled pills; Code only when there is a repo. */
 function Links({ project, dark = false }) {
@@ -86,11 +57,11 @@ function Stat({ stat, dark = false, sticker = null }) {
 }
 
 /* Name in ink, tagline in grey, the figure top-right. */
-function Caption({ project, id, dark = false, nowrap = false }) {
+function Caption({ project, id, dark = false }) {
   return (
     <div className="work-cap">
       <div className="min-w-0">
-        <h3 id={id} className={`work-name ${nowrap ? 'work-name--nowrap' : ''}`}>{nowrap ? project.title.replace(/-/g, '‑') : project.title}</h3>
+        <h3 id={id} className="work-name"><ProjectName project={project} /></h3>
         <p className={`work-tagline ${dark ? 'is-dark' : ''}`}>{project.tagline}</p>
       </div>
       <Stat stat={project.stat} dark={dark} />
@@ -152,7 +123,7 @@ function PalateTile() {
       <div className="work-pad">
         <div className="work-cap">
           <div className="min-w-0">
-            <h3 id="work-palate" className="work-name work-name--lead">{PALATE.title}</h3>
+            <h3 id="work-palate" className="work-name work-name--lead"><ProjectName project={PALATE} /></h3>
             <p className="work-tagline work-tagline--lead">{PALATE.tagline}, {PALATE.year}.</p>
           </div>
           <Stat stat={PALATE.stat} sticker={<LightningBolt size={38} rotate={12} className="work-bolt" />} />
@@ -164,15 +135,7 @@ function PalateTile() {
         <Links project={PALATE} />
       </div>
       <div className="work-slot work-slot--lead">
-        <Shot
-          src={PALATE.image}
-          size={[1600, 900]}
-          box={[310, 140, 980, 612]}
-          fill="#5d6863"
-          align="center"
-          alt="palate.sh: 'Design intelligence for coding agents, and it grows with you.', a waitlist form, and the agents it works inside: Claude Code, Codex, Cursor, Windsurf, Gemini CLI."
-          className="work-shot--frame"
-        />
+        <PalateVisual />
       </div>
     </article>
   );
@@ -210,7 +173,7 @@ function CliTile() {
   return (
     <article className="work-tile work-tile--d work-tile--dark" aria-labelledby="work-cli">
       <div className="work-pad">
-        <Caption project={CLI} id="work-cli" dark nowrap />
+        <Caption project={CLI} id="work-cli" dark />
         <Links project={CLI} dark />
         <div className="work-cmd-wrap">
           <span className="work-try" aria-hidden="true">
@@ -255,11 +218,11 @@ export default function Work() {
     <section id="work" aria-labelledby="work-title" className="section bg-bg">
       <div className="container-page">
         <header className="grid gap-4 lg:grid-cols-12 lg:items-end">
-          <h2 id="work-title" className="h2 h-two-tone lg:col-span-8">
+          <SpecimenHeading id="work-title" className="h2 h-two-tone lg:col-span-8">
             Things I&rsquo;ve shipped.
             <br />
             <span className="tone-2">Open source and in production.</span>
-          </h2>
+          </SpecimenHeading>
           <p className="lead max-w-[36ch] lg:col-span-4 lg:col-start-9 lg:pb-2">
             A design tool for coding agents, an AI assistant for the terminal, two React libraries and a CLI
             with 16K+ npm downloads between them.
