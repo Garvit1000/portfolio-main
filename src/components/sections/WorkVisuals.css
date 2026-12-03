@@ -15,10 +15,6 @@
   overflow: hidden;
 }
 
-/* step colours, the tag palette's sky and butter */
-.wv-step[data-tone='sky']    { --t-bg: #e4f0fe; --t-ink: #1f5aa6; }
-.wv-step[data-tone='butter'] { --t-bg: #fdf3cf; --t-ink: #7d5a06; }
-
 /* ── Nexus ─────────────────────────────────────────────── */
 .wv-chrome {
   display: flex; align-items: center; gap: 10px;
@@ -28,7 +24,6 @@
 .wv-lights { display: inline-flex; gap: 5px; }
 .wv-lights i { width: 8px; height: 8px; border-radius: 999px; background: var(--color-surface-2); }
 .wv-chrome-title { font: 600 12.5px/1 var(--font-display); letter-spacing: -0.01em; color: var(--color-ink); }
-.wv-chrome-meta { margin-left: auto; font: 500 12px/1 var(--font-body); color: var(--color-muted); }
 
 .wv-palate {
   --palate-ink: #163229;
@@ -189,48 +184,16 @@
 }
 
 .wv-nexus-body { display: grid; gap: 12px; padding: 14px; }
-.wv-nexus-body p, .wv-nexus-body ol { margin: 0; }
-.wv-ask {
-  display: flex; align-items: center; gap: 8px;
-  min-height: 18px;
-  font: 500 14px/1.3 var(--font-body);
-  color: var(--color-ink);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.wv-ask-mark { flex: none; color: var(--color-muted); }
-.wv-ask--next { padding-top: 2px; }
-.wv-caret { flex: none; width: 1.5px; height: 15px; background: var(--color-accent); }
-
-.wv-plan { list-style: none; padding: 0; display: grid; gap: 6px; }
-.wv-plan li { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.wv-step {
-  flex: none;
-  min-width: 74px;
-  padding: 4px 0;
-  border-radius: 6px;
-  background: var(--t-bg);
-  color: var(--t-ink);
-  font: 600 12px/1 var(--font-body);
-  text-align: center;
-}
-.wv-plan code, .wv-file-code {
-  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
-}
-.wv-plan code {
-  font-size: 12px; line-height: 1;
-  color: var(--color-muted);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.wv-gate {
-  display: flex; align-items: center; gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--hairline);
-  font: 500 13px/1.2 var(--font-body);
-  color: var(--color-ink);
-  white-space: nowrap; overflow: hidden;
-}
-.wv-gate-dot { flex: none; width: 7px; height: 7px; border-radius: 999px; background: #2a9d78; box-shadow: 0 0 0 3px #dcf5f1; }
-.wv-muted { color: var(--color-muted); font-weight: 400; }
+.wv-ask { font: 600 14px/1.4 var(--font-body); color: var(--color-ink); }
+.wv-ask span { color: var(--color-accent); }
+.wv-nexus-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 10px; background: var(--color-surface); }
+.wv-nexus-steps button { min-height: 38px; padding-inline: 4px; border-radius: 7px; color: var(--color-muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+.wv-nexus-steps button:hover { color: var(--color-ink); }
+.wv-nexus-steps button[aria-pressed='true'] { background: var(--color-bg); color: var(--color-ink); box-shadow: var(--shadow-1); }
+.wv-nexus-detail { display: grid; align-content: start; gap: 5px; min-height: 89px; padding: 10px 12px; border-radius: 8px; background: #eff5fc; }
+.wv-nexus-detail code { font-size: 12px; color: #1f5aa6; overflow-wrap: anywhere; }
+.wv-nexus-detail p { color: var(--color-muted); font-size: 13px; line-height: 1.4; }
+.wv-nexus-detail code, .wv-file-code { font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace; }
 
 /* ── Motion Icons ──────────────────────────────────────── */
 .wv-motion {
@@ -247,18 +210,21 @@
   gap: 8px;
   margin: 0; padding: 0; list-style: none;
 }
-.wv-keys li { display: grid; justify-items: center; gap: 7px; min-width: 0; }
-.wv-key {
+.wv-keys li { min-width: 0; }
+.wv-key { display: grid; justify-items: center; gap: 6px; width: 100%; padding: 4px 0 6px; border-radius: 10px; cursor: pointer; }
+.wv-key-art {
   display: grid; place-items: center;
-  width: 100%; max-width: 50px; aspect-ratio: 1;
+  width: min(100%, 48px); aspect-ratio: 1;
   border-radius: 12px;
   background: #fff;
   box-shadow: var(--shadow-1);
   color: var(--color-ink);
 }
+.wv-key:is(:hover, [aria-pressed='true']) .wv-key-art { background: #dceafc; color: #174b88; }
 .wv-key svg { width: 22px; height: 22px; overflow: visible; }
 .wv-key[data-anim='wiggle'] svg { transform-origin: 50% 12%; }
-.wv-key-label { font: 500 12px/1 var(--font-body); color: var(--color-muted); }
+.wv-key-label { font: 600 clamp(10px, 2.8vw, 12px)/1 var(--font-body); color: var(--color-muted); }
+.wv-key[aria-pressed='true'] .wv-key-label { color: #174b88; }
 
 .wv-file-tab {
   display: inline-flex; align-items: center;
@@ -270,7 +236,7 @@
 }
 .wv-file-code {
   margin: 0;
-  padding: 12px 12px 0;
+  padding: 12px;
   font-size: 12px; line-height: 1.6;
   color: var(--color-ink);
   white-space: pre;
@@ -417,19 +383,14 @@
 .wv-theme.is-dark .wv-sun { opacity: 0; transform: rotate(90deg) scale(0.6); }
 .wv-theme.is-dark .wv-moon { opacity: 1; transform: none; }
 
-/* ── Motion: only the thing you hover moves ────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .wv-key-playing { animation: var(--wv-anim) both; }
+  .wv-key[data-anim='heartbeat'] { --wv-anim: wv-heartbeat 1.1s ease-in-out; }
+  .wv-key[data-anim='wiggle']    { --wv-anim: wv-wiggle 0.9s ease-in-out; }
+  .wv-key[data-anim='spin']      { --wv-anim: wv-spin 1.1s linear; }
+  .wv-key[data-anim='pulse']     { --wv-anim: wv-pulse 1.2s ease-in-out; }
+  .wv-key[data-anim='bounce']    { --wv-anim: wv-bounce 0.8s; }
+}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .wv-nexus .wv-caret { animation: wv-blink 1.1s steps(1) infinite; animation-play-state: paused; }
-  .work-tile:hover .wv-nexus .wv-caret { animation-play-state: running; }
-
-  .wv-key:hover svg, .wv-keys li:hover .wv-key svg { animation: var(--wv-anim) both; }
-  .wv-key[data-anim='heartbeat'] { --wv-anim: wv-heartbeat 1.1s ease-in-out infinite; }
-  .wv-key[data-anim='wiggle']    { --wv-anim: wv-wiggle 0.9s ease-in-out infinite; }
-  .wv-key[data-anim='spin']      { --wv-anim: wv-spin 1.1s linear infinite; }
-  .wv-key[data-anim='pulse']     { --wv-anim: wv-pulse 1.2s ease-in-out infinite; }
-  .wv-key[data-anim='bounce']    { --wv-anim: wv-bounce 0.8s infinite; }
-  .wv-keys li { cursor: default; }
-
   .wv-list-cell:hover .wv-list li { animation: wv-slide 420ms var(--ease-out-strong) both; animation-delay: calc(var(--i) * 70ms); }
 }
-@keyframes wv-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }

@@ -1,13 +1,14 @@
 import { SpecimenHeading } from '../ui/SpecimenHeading';
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ProjectName } from '../ui/ProjectName';
 import { projects } from '../../data/mock';
-import { ArrowUpRightIcon, GithubIcon, ArchiveIcon, CopyIcon, CheckIcon } from '../icons';
-import { LightningBolt, CurlyArrow } from '../stickers';
+import { ArrowRightIcon, ArrowUpRightIcon, GithubIcon, ArchiveIcon, CopyIcon, CheckIcon } from '../icons';
+import { LightningBolt } from '../stickers';
 import { PalateVisual, NexusVisual, MotionVisual, CliVisual, AnimBitsVisual } from './WorkVisuals';
 import './Work.css';
 
-/* Work: an asymmetric bento. palate, the newest and the flagship, leads (cols 1–8, two rows).
+/* Work: an asymmetric bento. palate, the newest and the flagship, leads (two rows).
    Nexus and Motion Icons stack beside it; the inverted CLI tile and AnimBits share the last
    row. Every tile: name + tagline, its real figure, a picture of the shipped thing, links.
    Each demo shows a focused interaction or product detail (WorkVisuals.jsx). */
@@ -20,7 +21,7 @@ const ANIMBITS = byId[1];
 const CLI = byId[5];
 
 /* Visit · Code · npm as small labelled pills; Code only when there is a repo. */
-function Links({ project, dark = false }) {
+function Links({ project, dark = false, caseStudy }) {
   const name = project.title;
   const items = [
     { href: project.liveUrl, label: 'Visit', aria: `Visit ${name}`, Icon: ArrowUpRightIcon },
@@ -35,6 +36,13 @@ function Links({ project, dark = false }) {
   }
   return (
     <ul className={`work-links ${dark ? 'is-dark' : ''}`} aria-label={`${name} links`}>
+      {caseStudy && (
+        <li>
+          <Link to={caseStudy} className="work-link work-link--case-study">
+            Read case study <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </li>
+      )}
       {items.map(({ href, label, aria, Icon }) => (
         <li key={label}>
           <a href={href} target="_blank" rel="noreferrer" aria-label={aria} className="work-link">
@@ -71,10 +79,11 @@ function Caption({ project, id, dark = false }) {
 
 /* Copy a command; the button reports its state to screen readers too. */
 function useCopy() {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState('');
   const timer = useRef();
   useEffect(() => () => clearTimeout(timer.current), []);
   const copy = async (text) => {
+    let result = 'Copied to clipboard';
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -85,21 +94,27 @@ function useCopy() {
       ta.style.left = '-9999px';
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); } catch { /* nothing more to try */ }
-      ta.remove();
+      try {
+        if (!document.execCommand('copy')) result = 'Could not copy. Select the command to copy it.';
+      } catch {
+        result = 'Could not copy. Select the command to copy it.';
+      } finally {
+        ta.remove();
+      }
     }
-    setCopied(true);
+    setStatus(result);
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), 1600);
+    timer.current = setTimeout(() => setStatus(''), 2000);
   };
-  return [copied, copy];
+  return [status, copy];
 }
 
 function Command({ text }) {
-  const [copied, copy] = useCopy();
+  const [status, copy] = useCopy();
+  const copied = status === 'Copied to clipboard';
   return (
     <div className="work-cmd">
-      <code className="min-w-0 flex-1 truncate">
+      <code className="min-w-0 flex-1">
         <span aria-hidden="true" className="work-cmd-prompt">$</span> {text}
       </code>
       <button
@@ -110,7 +125,7 @@ function Command({ text }) {
       >
         {copied ? <CheckIcon className="h-4 w-4" /> : <CopyIcon className="h-4 w-4" />}
       </button>
-      <span className="sr-only" aria-live="polite">{copied ? 'Copied to clipboard' : ''}</span>
+      <span className="sr-only" aria-live="polite">{status}</span>
     </div>
   );
 }
@@ -129,10 +144,10 @@ function PalateTile() {
           <Stat stat={PALATE.stat} sticker={<LightningBolt size={38} rotate={12} className="work-bolt" />} />
         </div>
         <p className="work-desc">
-          Your coding agent gets a screen 80% of the way; palate does the last 20%, checking every
-          state and detail against your taste. It runs as an MCP server inside the agent you already use.
+          Pin feedback to an element in the running app. palate gives your coding agent that context
+          for the next edit and learns design rules from the changes you keep.
         </p>
-        <Links project={PALATE} />
+        <Links project={PALATE} caseStudy="/work/palate" />
       </div>
       <div className="work-slot work-slot--lead">
         <PalateVisual />
@@ -175,13 +190,7 @@ function CliTile() {
       <div className="work-pad">
         <Caption project={CLI} id="work-cli" dark />
         <Links project={CLI} dark />
-        <div className="work-cmd-wrap">
-          <span className="work-try" aria-hidden="true">
-            <span className="work-try-text">try it</span>
-            <CurlyArrow size={72} rotate={112} />
-          </span>
-          <Command text="npx create-vite-shadcn-app" />
-        </div>
+        <Command text="npx create-vite-shadcn-app" />
       </div>
       <div className="work-slot">
         <CliVisual />
@@ -190,20 +199,14 @@ function CliTile() {
   );
 }
 
-/* The categories AnimBits ships, as named on its site */
-const ANIMBITS_CATEGORIES = ['Text', 'Icons', 'Lists', 'Cards', 'Buttons', 'Transitions', 'Loaders', 'Pages', 'Hooks'];
-
 function AnimBitsTile() {
   return (
     <article className="work-tile work-tile--e" aria-labelledby="work-animbits">
       <div className="work-pad work-pad--side">
         <Caption project={ANIMBITS} id="work-animbits" />
-        <p className="work-desc work-desc--small hidden lg:block">
+        <p className="work-desc work-desc--small">
           Framer Motion components in TypeScript, each installed with one shadcn CLI command.
         </p>
-        <ul className="work-cats" aria-label="Component categories">
-          {ANIMBITS_CATEGORIES.map((c) => <li key={c}>{c}</li>)}
-        </ul>
         <Links project={ANIMBITS} />
       </div>
       <div className="work-slot work-slot--side">

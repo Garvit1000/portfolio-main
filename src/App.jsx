@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from '@vercel/analytics/react';
 import Home from './pages/Home';
+import PalateCaseStudy from './pages/PalateCaseStudy';
 
 // The Lab tools live in the archived site for now (Postmarked is postal anyway)
 const ToArchive = () => {
@@ -32,6 +33,7 @@ export default function App() {
       <ScrollManager />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/work/palate" element={<PalateCaseStudy />} />
         <Route path="/lab/*" element={<ToArchive />} />
         <Route path="/lab" element={<ToArchive />} />
         <Route path="*" element={<Navigate to="/" replace />} />

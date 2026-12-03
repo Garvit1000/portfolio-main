@@ -195,6 +195,7 @@ export default function Contact() {
               type="button"
               className="btn-secondary contact__copy-btn"
               data-state={copyState}
+              data-kubai-trigger=""
               onClick={copy}
               aria-describedby="contact-address"
             >

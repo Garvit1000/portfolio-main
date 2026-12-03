@@ -1,0 +1,54 @@
+.palate-study {
+  --study-ink: #19362c;
+  --study-muted: #465c51;
+  --study-line: #d8e3da;
+  min-height: 100vh;
+  background: #f7f9f5;
+  color: var(--study-ink);
+}
+
+.palate-study__wrap { width: min(1120px, 100% - 2 * var(--page-x)); margin-inline: auto; }
+.palate-study__bar { border-bottom: 1px solid var(--study-line); }
+.palate-study__bar nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; }
+.palate-study__link, .palate-study__visit { display: inline-flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; font-weight: 600; }
+.palate-study__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.palate-study__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 2.5fr) minmax(220px, 1fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: clamp(40px, 7vw, 96px) var(--s-8);
+}
+
+.palate-study__project { display: inline-flex; margin-bottom: var(--s-5); font-size: var(--t-h3); font-weight: 650; }
+.palate-study h1, .palate-study h2 { font-family: var(--font-display); font-weight: 650; text-wrap: balance; }
+.palate-study h1 { max-width: 13ch; font-size: clamp(44px, 7vw, 85px); line-height: 0.97; letter-spacing: -0.063em; }
+.palate-study h1:focus { outline: none; }
+.palate-study h2 { font-size: clamp(30px, 4vw, 47px); line-height: 1.04; letter-spacing: -0.04em; }
+.palate-study__lede { max-width: 53ch; margin-top: var(--s-5); color: var(--study-muted); font-size: var(--t-lead); line-height: 1.55; }
+
+.palate-study__facts { padding: var(--s-5); border: 1px solid var(--study-line); border-radius: var(--r-md); background: #eef4ed; }
+.palate-study__facts dl { margin: 0; }
+.palate-study__facts dl > div { display: grid; grid-template-columns: 3.25rem 1fr; gap: 8px; padding-block: 10px; border-bottom: 1px solid var(--study-line); }
+.palate-study__facts dt { color: var(--study-muted); }
+.palate-study__facts dd { margin: 0; font-weight: 600; }
+.palate-study__visit { margin-top: 16px; padding-inline: 16px; border-radius: var(--r-pill); background: var(--study-ink); color: #fff; }
+.palate-study__visit:hover { background: #284b3d; }
+
+.palate-study__demo { display: grid; gap: var(--s-5); padding: clamp(16px, 4vw, 48px); border-radius: var(--r-lg); background: #19362c; color: #f5fbf6; }
+.palate-study__demo-intro p { max-width: 53ch; margin-top: 12px; color: #d1e3d8; line-height: 1.5; }
+.palate-study__demo .wv-palate { color: var(--study-ink); }
+.palate-study__demo .wv-palate-stage { min-height: clamp(300px, 37vw, 460px); }
+
+.palate-study__workflow { padding-block: clamp(48px, 8vw, 96px); }
+.palate-study__workflow ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-6); }
+.palate-study__workflow li { padding-top: var(--s-4); border-top: 1px solid var(--study-line); }
+.palate-study__workflow h3 { font-size: var(--t-lead); font-weight: 650; letter-spacing: -0.015em; }
+.palate-study__workflow p { margin-top: 8px; color: var(--study-muted); line-height: 1.6; }
+.palate-study__foot { padding-block: var(--s-4); border-top: 1px solid var(--study-line); }
+
+@media (max-width: 700px) {
+  .palate-study__intro, .palate-study__workflow ul { grid-template-columns: 1fr; }
+  .palate-study__intro { padding-bottom: var(--s-7); }
+}

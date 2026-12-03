@@ -52,6 +52,8 @@
      text colour unless a parent sets a pastel --icon-tint */
   svg.icon { flex: none; overflow: visible; }
   svg.icon .icon-tint { fill: var(--icon-tint, currentColor); opacity: var(--icon-tint-opacity, 0.16); }
+  .btn-primary .kubai-duotone { --kd-b: color-mix(in srgb, currentColor 55%, var(--color-accent)); }
+  .btn-secondary .kubai-duotone { --kd-b: var(--icon-tint, #d6e7fd); }
   /* a screenshot or logo that fails to load leaves its frame's own ground, not a broken icon */
   img.img-failed { visibility: hidden; }
   /* A hairline of pure black at 10% gives photos and avatars a consistent edge */

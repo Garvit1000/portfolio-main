@@ -58,27 +58,33 @@ export function PalateVisual() {
 }
 
 /* ── Nexus: one request, planned and checked ─────────────────────── */
+const NEXUS_STEPS = [
+  { label: 'Plan', command: 'df -h /', note: 'Check available disk space before proposing a change.' },
+  { label: 'Review', command: 'sudo apt autoremove', note: 'Validate the command and ask for confirmation before running it with sudo.' },
+  { label: 'Recheck', command: 'df -h /', note: 'Check disk space again to verify the result.' },
+];
+
 export function NexusVisual() {
+  const [stage, setStage] = useState(0);
+  const step = NEXUS_STEPS[stage];
+
   return (
-    <div
-      className="wv-frame wv-nexus"
-      role="img"
-      aria-label="A Nexus session: the router turns a request into a three-step plan, CHECK, TERMINAL, CHECK, and the command passes the AST security gate."
-    >
-      <div className="wv-chrome" aria-hidden="true">
-        <span className="wv-lights"><i /><i /><i /></span>
-        <span className="wv-chrome-title">nexus</span>
-        <span className="wv-chrome-meta">Groq · Kimi K2</span>
+    <div className="wv-frame wv-nexus">
+      <div className="wv-chrome">
+        <span className="wv-lights" aria-hidden="true"><i /><i /><i /></span>
+        <span className="wv-chrome-title">Session preview</span>
       </div>
-      <div className="wv-nexus-body" aria-hidden="true">
-        <p className="wv-ask"><span className="wv-ask-mark">›</span>clear old packages and free some space</p>
-        <ol className="wv-plan">
-          <li><span className="wv-step" data-tone="sky">Check</span><code>df -h /</code></li>
-          <li><span className="wv-step" data-tone="butter">Terminal</span><code>sudo apt autoremove</code></li>
-          <li><span className="wv-step" data-tone="sky">Check</span><code>df -h /</code></li>
-        </ol>
-        <p className="wv-gate"><span className="wv-gate-dot" />Security gate passed<span className="wv-muted">AST · sudo confirmed</span></p>
-        <p className="wv-ask wv-ask--next"><span className="wv-ask-mark">›</span><span className="wv-caret" /></p>
+      <div className="wv-nexus-body">
+        <p className="wv-ask"><span aria-hidden="true">›</span> Clear old packages and free some space</p>
+        <div className="wv-nexus-steps" role="group" aria-label="Session steps">
+          {NEXUS_STEPS.map(({ label }, index) => (
+            <button type="button" key={label} aria-pressed={stage === index} onClick={() => setStage(index)}>{label}</button>
+          ))}
+        </div>
+        <div className="wv-nexus-detail" role="status">
+          <code>{step.command}</code>
+          <p>{step.note}</p>
+        </div>
       </div>
     </div>
   );
@@ -95,24 +101,35 @@ const MOTION_ICONS = [
 ];
 
 export function MotionVisual() {
+  const [selected, setSelected] = useState(MOTION_ICONS[1]);
+  const [play, setPlay] = useState(0);
+
   return (
     <div className="wv-motion">
       <ul className="wv-keys" aria-label="Animation presets">
         {MOTION_ICONS.map((ic) => (
           <li key={ic.name}>
-            <span className="wv-key" data-anim={ic.anim} aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                {ic.d.map((d) => <path key={d} d={d} />)}
-              </svg>
-            </span>
-            <span className="wv-key-label">{ic.anim}</span>
+            <button
+              type="button"
+              className="wv-key"
+              data-anim={ic.anim}
+              aria-pressed={ic === selected}
+              onClick={() => { setSelected(ic); setPlay((value) => value + 1); }}
+            >
+              <span className="wv-key-art">
+                <svg key={ic === selected ? play : 'idle'} className={ic === selected && play > 0 ? 'wv-key-playing' : undefined} aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  {ic.d.map((d) => <path key={d} d={d} />)}
+                </svg>
+              </span>
+              <span className="wv-key-label">{ic.anim}</span>
+            </button>
           </li>
         ))}
       </ul>
-      <div className="wv-frame wv-file" aria-label="Using a preset in App.jsx" role="img">
-        <div className="wv-file-tab" aria-hidden="true">App.jsx</div>
-        <pre className="wv-file-code" aria-hidden="true">
-          &lt;<span className="wv-c-t">MotionIcon</span>{'\n  '}<span className="wv-c-a">name</span>=<span className="wv-c-s">"Bell"</span>{'\n  '}<span className="wv-c-a">animation</span>=<span className="wv-c-s">"wiggle"</span>{'\n'}/&gt;
+      <div className="wv-frame wv-file">
+        <div className="wv-file-tab">App.jsx</div>
+        <pre className="wv-file-code" aria-live="polite">
+          &lt;<span className="wv-c-t">MotionIcon</span>{'\n  '}<span className="wv-c-a">name</span>=<span className="wv-c-s">"{selected.name}"</span>{'\n  '}<span className="wv-c-a">animation</span>=<span className="wv-c-s">"{selected.anim}"</span>{'\n'}/&gt;
         </pre>
       </div>
     </div>
